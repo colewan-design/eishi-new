@@ -1,10 +1,24 @@
 export default defineNuxtConfig({
-  ssr: false,
+  // Pages are prerendered to static HTML by `nuxt generate`, so crawlers and
+  // link previews get real content and per-page <head> tags without running JS.
+  ssr: true,
 
   devtools: { enabled: false },
 
+  // Keep CSS in cacheable files instead of inlining ~1.8MB into every page.
+  features: {
+    inlineStyles: false,
+  },
+
   experimental: {
     viteEnvironmentApi: true,
+    // The host serves /about as a 301 to /about/, so link straight to the
+    // trailing-slash URL (which is also the canonical URL).
+    defaults: {
+      nuxtLink: {
+        trailingSlash: 'append',
+      },
+    },
   },
 
   modules: [
@@ -38,16 +52,14 @@ export default defineNuxtConfig({
           },
         },
       },
-      icons: {
-        defaultSet: 'mdi',
-      },
+      // No icon font: the only icons (tour back buttons) are inline SVGs.
+      // Leaving 'mdi' here makes the module inject ~300KB of render-blocking CSS.
+      icons: false,
     },
   },
 
   css: [
     '~/assets/css/main.css',
-    '@mdi/font/css/materialdesignicons.css',
-    '@flaticon/flaticon-uicons/css/all/all.css',
     'swiper/css',
     'swiper/css/autoplay',
     'swiper/css/pagination',
@@ -58,11 +70,13 @@ export default defineNuxtConfig({
 
   app: {
     head: {
-      htmlAttrs: { lang: 'en-PH' },
+      // Overridden per language by useRouteSeo(); Japanese is the default.
+      htmlAttrs: { lang: 'ja' },
       meta: [
         { charset: 'UTF-8' },
         { name: 'viewport', content: 'width=device-width, initial-scale=1.0' },
         { name: 'apple-mobile-web-app-title', content: 'EISHI Partners' },
+        { name: 'theme-color', content: '#0A1F44' },
       ],
       link: [
         { rel: 'icon', href: '/favicon.ico' },

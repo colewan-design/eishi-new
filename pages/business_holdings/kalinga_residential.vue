@@ -672,11 +672,11 @@
           </h2>
         </div>
         <div class="kal-related-grid">
-          <div
+          <NuxtLink
             v-for="(property, index) in translatedProperties"
             :key="index"
-            class="kal-rel-item"
-            @click="$router.push(property.route)"
+            class="kal-rel-item card-link"
+            :to="property.route"
           >
             <div class="kal-rel-img">
               <img :src="property.image" :alt="property.title" loading="lazy" />
@@ -697,7 +697,7 @@
                 <span class="kal-rel-arr" />
               </span>
             </div>
-          </div>
+          </NuxtLink>
         </div>
       </div>
     </section>

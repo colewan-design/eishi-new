@@ -1,11 +1,17 @@
 Options -MultiViews
 Options +FollowSymLinks
 
+# Every page is prerendered to <route>/index.html by `nuxt generate`, so there
+# is no catch-all fallback to index.html any more. Unknown URLs get a real 404
+# status instead of a copy of the homepage (a "soft 404" to search engines);
+# 404.html still loads the app and shows the error page.
+ErrorDocument 404 /404.html
+
 <IfModule mod_rewrite.c>
   RewriteEngine On
   RewriteBase /
-  RewriteRule ^index\.html$ - [L]
-  RewriteCond %{REQUEST_FILENAME} !-f
-  RewriteCond %{REQUEST_FILENAME} !-d
-  RewriteRule ^ index.html [QSA,L]
+
+  # One hostname for search engines: send www to the bare domain.
+  RewriteCond %{HTTP_HOST} ^www\.eishipartners\.com$ [NC]
+  RewriteRule ^(.*)$ https://eishipartners.com/$1 [R=301,L]
 </IfModule>

@@ -715,13 +715,13 @@
         <h2 class="about-cta-heading">{{ t.ctaHeading || "Let's Build Together" }}</h2>
         <p class="about-cta-lead">{{ t.ctaLead || "Whether you're an investor, landowner, or potential partner, we're ready to explore opportunities with you." }}</p>
         <div class="about-cta-btns">
-          <router-link to="/projects" class="btn-primary">
+          <NuxtLink to="/property" class="btn-primary">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
             </svg>
             {{ t.viewOurProjects || 'View Our Projects' }}
-          </router-link>
-          <router-link to="/contact" class="btn-white">
+          </NuxtLink>
+          <NuxtLink to="/contact" class="btn-white">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
               <circle cx="9" cy="7" r="4"/>
@@ -729,7 +729,7 @@
               <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
             </svg>
             {{ t.partnerWithUs || 'Partner With Us' }}
-          </router-link>
+          </NuxtLink>
         </div>
       </div>
     </section>

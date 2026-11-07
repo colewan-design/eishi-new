@@ -27,6 +27,12 @@ const ROUTE_META = {
   '/contact': { changefreq: 'yearly', priority: '0.7' },
 }
 
+// Pages kept out of the sitemap. Keep in sync with `noindex` routes in
+// composables/useRouteSeo.ts.
+const EXCLUDED_ROUTES = new Set([
+  '/business_holdings', // legacy page with placeholder photos
+])
+
 function escapeXml(value) {
   return value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
 }
@@ -100,9 +106,13 @@ async function main() {
       continue
     }
 
+    if (EXCLUDED_ROUTES.has(route)) continue
+
     const { mtime } = await stat(file)
     entries.push({
-      loc: origin + route,
+      // Pages are served from directories (/about/), and the host 301s
+      // /about to /about/, so list the trailing-slash URL.
+      loc: origin + (route === '/' ? '/' : `${route}/`),
       lastmod: mtime.toISOString().slice(0, 10),
       ...(ROUTE_META[route] || defaultMeta(route)),
     })

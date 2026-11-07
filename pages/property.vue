@@ -784,12 +784,12 @@
 
     <!-- Property List -->
     <section class="props-list">
-      <div
+      <NuxtLink
         v-for="(property, index) in filteredProperties"
         :key="index"
-        class="prop-item"
+        class="prop-item card-link"
         :class="{ 'prop-item--r': index % 2 !== 0 }"
-        @click="$router.push(property.route)"
+        :to="property.route"
       >
         <div class="prop-text">
           <div class="prop-num">{{ twoDigits(index + 1) }}</div>
@@ -817,7 +817,7 @@
         <div class="pi-img">
           <img :src="property.image" :alt="property.title" loading="lazy" />
         </div>
-      </div>
+      </NuxtLink>
 
       <!-- Empty State -->
       <div v-if="filteredProperties.length === 0" class="empty-state">
@@ -927,11 +927,11 @@
 
     <!-- Mobile Cards -->
     <div class="mobile-props">
-      <div
+      <NuxtLink
         v-for="(property, index) in filteredProperties"
         :key="'m' + index"
-        class="mobile-prop-card"
-        @click="$router.push(property.route)"
+        class="mobile-prop-card card-link"
+        :to="property.route"
       >
         <div class="mobile-img">
           <img :src="property.image" :alt="property.title" loading="lazy" />
@@ -957,7 +957,7 @@
             {{ t.viewProperty }} →
           </span>
         </div>
-      </div>
+      </NuxtLink>
 
       <div v-if="filteredProperties.length === 0" class="empty-state">
         <div class="empty-num">—</div>

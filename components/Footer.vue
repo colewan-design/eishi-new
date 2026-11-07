@@ -192,10 +192,10 @@
           <div class="footer-col">
             <span class="footer-col-label">Navigation</span>
             <ul>
-              <li><router-link to="/">{{ t.home || 'Home' }}</router-link></li>
-              <li><router-link to="/about">{{ t.about || 'About' }}</router-link></li>
-              <li><router-link to="/contact">{{ t.contact || 'Contact' }}</router-link></li>
-              <li><router-link to="/property">{{ t.ourBusiness || 'Our Business' }}</router-link></li>
+              <li><NuxtLink to="/">{{ t.home || 'Home' }}</NuxtLink></li>
+              <li><NuxtLink to="/about">{{ t.about || 'About' }}</NuxtLink></li>
+              <li><NuxtLink to="/contact">{{ t.contact || 'Contact' }}</NuxtLink></li>
+              <li><NuxtLink to="/property">{{ t.ourBusiness || 'Our Business' }}</NuxtLink></li>
             </ul>
           </div>
 

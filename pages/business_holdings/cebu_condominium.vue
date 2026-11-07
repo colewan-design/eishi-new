@@ -654,10 +654,10 @@
             <span class="cebu-location-dot" />
             {{ t.cebuCondoLocation || 'Cebu City, Philippines' }}
           </span>
-          <router-link to="/tour/cebu-condominium" class="cebu-tour-btn">
+          <NuxtLink to="/tour/cebu-condominium" class="cebu-tour-btn">
             {{ t.startTour || 'Start Virtual Tour' }}
             <span class="cebu-tour-arr" />
-          </router-link>
+          </NuxtLink>
           <div class="cebu-scroll">
             <div class="cebu-scroll-bar" />
             <span>Scroll</span>
@@ -821,11 +821,11 @@
           </h2>
         </div>
         <div class="cebu-related-grid">
-          <div
+          <NuxtLink
             v-for="(property, index) in translatedProperties"
             :key="index"
-            class="cebu-rel-item"
-            @click="$router.push(property.route)"
+            class="cebu-rel-item card-link"
+            :to="property.route"
           >
             <div class="cebu-rel-img">
               <img :src="property.image" :alt="property.title" loading="lazy" />
@@ -846,7 +846,7 @@
                 <span class="cebu-rel-arr" />
               </span>
             </div>
-          </div>
+          </NuxtLink>
         </div>
       </div>
     </section>

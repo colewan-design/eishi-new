@@ -386,22 +386,22 @@
       <!-- ── Desktop ──────────────────────────────────── -->
       <div class="desktop-nav-row d-none d-md-flex" :class="{ compact: scrolled }">
         <!-- Logo -->
-        <router-link to="/">
+        <NuxtLink to="/">
           <img src="/eishi/eishi_logo-removebg-preview.webp" alt="Eishi"
             class="nav-logo"
             :class="isLight ? 'light' : 'dark'" />
-        </router-link>
+        </NuxtLink>
 
         <!-- Center links -->
         <nav class="nav-links">
-          <router-link
+          <NuxtLink
             v-for="item in navItems"
             :key="item.route"
             :to="item.route"
             class="nav-link"
             :class="isLight ? 'light' : 'dark'">
             {{ item.label }}
-          </router-link>
+          </NuxtLink>
         </nav>
 
         <!-- Language -->
@@ -427,11 +427,11 @@
 
       <!-- ── Mobile bar ─────────────────────────────── -->
       <div class="mobile-nav-row d-flex d-md-none">
-        <router-link to="/">
+        <NuxtLink to="/">
           <img src="/eishi/eishi_logo-removebg-preview.webp" alt="Eishi"
             class="mobile-logo"
             :style="{ filter: isLight ? 'brightness(0) invert(1)' : 'brightness(0)' }" />
-        </router-link>
+        </NuxtLink>
 
         <div class="mobile-right">
           <div class="mobile-lang" :class="isLight ? 'light' : 'dark'">
@@ -472,7 +472,7 @@
         </div>
 
         <nav class="drawer-links">
-          <router-link
+          <NuxtLink
             v-for="item in navItems"
             :key="item.route"
             :to="item.route"
@@ -480,7 +480,7 @@
             @click="menuOpen = false">
             {{ item.label }}
             <span class="drawer-link-arrow">→</span>
-          </router-link>
+          </NuxtLink>
         </nav>
 
         <div class="drawer-bottom">
@@ -494,11 +494,9 @@
 <script>
 import { useLanguageStore } from '~/stores/languageStore'
 import { mapState, mapActions } from 'pinia'
-import { RouterLink } from 'vue-router'
 
 export default {
   name: 'Navigation',
-  components: { RouterLink },
 
   data() {
     return {

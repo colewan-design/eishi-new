@@ -317,11 +317,11 @@
           </h2>
         </div>
         <div class="pan-related-grid">
-          <div
+          <NuxtLink
             v-for="(property, index) in translatedProperties"
             :key="index"
-            class="pan-rel-item"
-            @click="$router.push(property.route)"
+            class="pan-rel-item card-link"
+            :to="property.route"
           >
             <div class="pan-rel-img">
               <img :src="property.image" :alt="property.title" loading="lazy" />
@@ -342,7 +342,7 @@
                 <span class="pan-rel-arr" />
               </span>
             </div>
-          </div>
+          </NuxtLink>
         </div>
       </div>
     </section>

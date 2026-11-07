@@ -87,6 +87,8 @@ html::-webkit-scrollbar {
 }
 
 .title-3d {
+  margin: 0;
+  font-weight: normal;
   color: darkgrey;
   white-space: nowrap;
   position: absolute;
@@ -114,12 +116,16 @@ html::-webkit-scrollbar {
 <template>
   <div class="video-scroll-wrapper">
     <div class="video-scroll-container">
-      <div class="title-3d" ref="title3d">Cebu Condominium</div>
+      <h1 class="title-3d" ref="title3d">Cebu Condominium</h1>
       <div class="scroll-prompt">
         <span>Scroll down</span>
         <div class="arrow"></div>
       </div>
-      <v-btn rounded="lg" class="back-btn" icon="mdi-arrow-left" @click="$router.back()" />
+      <v-btn rounded="lg" class="back-btn" icon aria-label="Back" @click="$router.back()">
+        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="19" y1="12" x2="5" y2="12" /><polyline points="12 19 5 12 12 5" />
+        </svg>
+      </v-btn>
 
       <video ref="video" class="fullscreen-video" muted playsinline preload="metadata">
         <source src="/videos/Tour.mp4" type="video/mp4" />

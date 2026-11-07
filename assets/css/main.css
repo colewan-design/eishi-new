@@ -269,3 +269,13 @@ input:focus, textarea:focus, select:focus { border-color: var(--color-ink); bord
   background-clip: text;
   color: transparent;
 }
+
+/* Cards rendered as links (<NuxtLink>) so crawlers can follow them.
+   :where() keeps display at zero specificity so a card's own layout wins. */
+.card-link {
+  color: inherit;
+  text-decoration: none;
+}
+:where(.card-link) {
+  display: block;
+}

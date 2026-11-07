@@ -619,11 +619,11 @@
         </div>
 
         <div class="fm-related-grid">
-          <div
+          <NuxtLink
             v-for="(property, index) in translatedProperties"
             :key="index"
-            class="fm-rel-item"
-            @click="$router.push(property.route)"
+            class="fm-rel-item card-link"
+            :to="property.route"
           >
             <div class="fm-rel-img">
               <img :src="property.image" :alt="property.title" loading="lazy" />
@@ -644,7 +644,7 @@
                 <span class="fm-rel-arr" />
               </span>
             </div>
-          </div>
+          </NuxtLink>
         </div>
       </div>
     </section>

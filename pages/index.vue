@@ -804,10 +804,10 @@
         </div>
         <h1>Building<br><em>Legacies.</em></h1>
         <p class="hero-sub">{{ t.homeParagraph1 }}</p>
-        <router-link to="/property" class="hero-cta">
+        <NuxtLink to="/property" class="hero-cta">
           {{ t.ourBusiness || 'Explore Holdings' }}
           <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
-        </router-link>
+        </NuxtLink>
       </div>
 
       <div class="hero-scroll-indicator">Scroll</div>
@@ -831,10 +831,10 @@
             Eishi is the operating arm<br>of E-Partners, driving<br>industrial-scale growth<br>in the Philippines.
           </h2>
           <p data-aos="fade-up" data-aos-delay="160">{{ t.homeParagraph2 }}</p>
-          <router-link to="/about" class="text-link" data-aos="fade-up" data-aos-delay="240">
+          <NuxtLink to="/about" class="text-link" data-aos="fade-up" data-aos-delay="240">
             {{ t.moreAboutEishi || 'Learn more about Eishi' }}
             <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
-          </router-link>
+          </NuxtLink>
         </div>
       </div>
     </section>
@@ -851,7 +851,7 @@
 
       <div class="filmstrip-scene">
       <div class="filmstrip">
-        <router-link
+        <NuxtLink
           v-for="(p, i) in holdingCards"
           :key="p.route"
           :to="p.route"
@@ -873,7 +873,7 @@
             <div class="film-name">{{ p.name }}</div>
             <div class="film-loc">{{ p.location }}</div>
           </div>
-        </router-link>
+        </NuxtLink>
       </div>
       </div>
     </section>
@@ -891,10 +891,10 @@
           </h2>
           <p data-aos="fade-up" data-aos-delay="160">{{ t.missionDescription }}</p>
         </div>
-        <router-link to="/about" class="mission-cta" data-aos="fade-up" data-aos-delay="240">
+        <NuxtLink to="/about" class="mission-cta" data-aos="fade-up" data-aos-delay="240">
           {{ t.moreAboutEishi || 'Learn About Eishi' }}
           <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
-        </router-link>
+        </NuxtLink>
       </div>
 
       <div class="mission-right">
@@ -956,10 +956,10 @@
             Trusted by <em>world-class</em><br>organisations
           </h2>
         </div>
-        <router-link to="/partnership_opportunities" class="text-link" data-aos="fade-up">
+        <NuxtLink to="/partnership_opportunities" class="text-link" data-aos="fade-up">
           {{ t.becomePartner || 'Become a Partner' }}
           <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
-        </router-link>
+        </NuxtLink>
       </div>
 
       <div class="partners-grid" data-aos="fade-up">
@@ -984,10 +984,10 @@
           <strong>Interested in working with Eishi Group?</strong>
           {{ t.partnershipOpportunitiesP1 || "We're always open to meaningful partnerships." }}
         </p>
-        <router-link to="/partnership_opportunities" class="cta-dark">
+        <NuxtLink to="/partnership_opportunities" class="cta-dark">
           {{ t.becomePartner || 'パートナーになる' }}
           <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
-        </router-link>
+        </NuxtLink>
       </div>
     </section>
 

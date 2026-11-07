@@ -664,11 +664,11 @@
           </h2>
         </div>
         <div class="car-related-grid">
-          <div
+          <NuxtLink
             v-for="(property, index) in translatedProperties"
             :key="index"
-            class="car-rel-item"
-            @click="$router.push(property.route)"
+            class="car-rel-item card-link"
+            :to="property.route"
           >
             <div class="car-rel-img">
               <img :src="property.image" :alt="property.title" loading="lazy" />
@@ -689,7 +689,7 @@
                 <span class="car-rel-arr" />
               </span>
             </div>
-          </div>
+          </NuxtLink>
         </div>
       </div>
     </section>

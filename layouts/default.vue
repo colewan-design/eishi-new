@@ -58,6 +58,8 @@ html, body {
   width: 100%;
   background: #000000;
   transform-origin: left center;
+  /* Start empty in the prerendered HTML; GSAP animates it once JS loads. */
+  transform: scaleX(0);
 }
 
 @media (max-width: 700px) {
@@ -187,7 +189,8 @@ html, body {
       </button>
     </div>
 
-    <audio ref="bgm" src="/eishi/Music/sisiwit.mp3" loop preload="auto" muted />
+    <!-- preload="none": the 5.9MB track only downloads once someone presses play -->
+    <audio ref="bgm" src="/eishi/Music/sisiwit.mp3" loop preload="none" muted />
 
     <Navigation v-if="showLayout" :color="color" :flat="flat" />
 

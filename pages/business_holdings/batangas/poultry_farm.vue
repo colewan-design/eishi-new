@@ -266,11 +266,11 @@
           </h2>
         </div>
         <div class="pf-related-grid">
-          <div
+          <NuxtLink
             v-for="(property, index) in translatedProperties"
             :key="index"
-            class="pf-rel-item"
-            @click="$router.push(property.route)"
+            class="pf-rel-item card-link"
+            :to="property.route"
           >
             <div class="pf-rel-img">
               <img :src="property.image" :alt="property.title" loading="lazy" />
@@ -291,7 +291,7 @@
                 <span class="pf-rel-arr" />
               </span>
             </div>
-          </div>
+          </NuxtLink>
         </div>
       </div>
     </section>
