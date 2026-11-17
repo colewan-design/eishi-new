@@ -82,8 +82,10 @@ export default defineNuxtConfig({
         { rel: 'icon', href: '/favicon.ico' },
         { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
         { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' },
-        { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap' },
-        { rel: 'stylesheet', href: 'https://rsms.me/inter/inter.css' },
+        // One stylesheet for all three families. Inter comes from Google too
+        // (variable, split by script) instead of rsms.me, whose five full
+        // static files added about 550KB to every first visit.
+        { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&family=Inter:ital,wght@0,100..900;1,100..900&display=swap' },
       ],
       script: [
         {

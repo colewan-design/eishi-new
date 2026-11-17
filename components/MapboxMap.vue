@@ -15,8 +15,8 @@
 </template>
 
 <script>
-import mapboxgl from 'mapbox-gl'
 import 'mapbox-gl/dist/mapbox-gl.css'
+import { loadMapbox, whenNearViewport } from '~/utils/mapbox'
 
 export default {
   name: 'MapboxMap',
@@ -35,36 +35,46 @@ export default {
 
   mounted() {
     const config = useRuntimeConfig()
-    mapboxgl.accessToken = config.public.mapboxToken || import.meta.env.VITE_MAPBOX_TOKEN || ''
-
-    this.map = new mapboxgl.Map({
-      container: this.$refs.container,
-      style: this.mapStyle,
-      center: [this.lng, this.lat],
-      zoom: this.zoom,
-      attributionControl: false,
-      cooperativeGestures: true,
+    const token = config.public.mapboxToken || import.meta.env.VITE_MAPBOX_TOKEN || ''
+    this.cancelWatch = whenNearViewport(this.$refs.container, async () => {
+      const mapboxgl = await loadMapbox(token)
+      if (!this.unmounted) this.initMap(mapboxgl)
     })
-
-    this.map.addControl(new mapboxgl.NavigationControl({ showCompass: false }), 'top-right')
-    this.map.addControl(new mapboxgl.AttributionControl({ compact: true }), 'bottom-right')
-
-    if (this.label) {
-      new mapboxgl.Marker({ color: '#ff385c' })
-        .setLngLat([this.lng, this.lat])
-        .setPopup(
-          new mapboxgl.Popup({ offset: 28, closeButton: false })
-            .setText(this.label)
-        )
-        .addTo(this.map)
-    }
   },
 
   beforeUnmount() {
+    this.unmounted = true
+    this.cancelWatch?.()
     if (this.map) {
       this.map.remove()
       this.map = null
     }
+  },
+
+  methods: {
+    initMap(mapboxgl) {
+      this.map = new mapboxgl.Map({
+        container: this.$refs.container,
+        style: this.mapStyle,
+        center: [this.lng, this.lat],
+        zoom: this.zoom,
+        attributionControl: false,
+        cooperativeGestures: true,
+      })
+
+      this.map.addControl(new mapboxgl.NavigationControl({ showCompass: false }), 'top-right')
+      this.map.addControl(new mapboxgl.AttributionControl({ compact: true }), 'bottom-right')
+
+      if (this.label) {
+        new mapboxgl.Marker({ color: '#ff385c' })
+          .setLngLat([this.lng, this.lat])
+          .setPopup(
+            new mapboxgl.Popup({ offset: 28, closeButton: false })
+              .setText(this.label)
+          )
+          .addTo(this.map)
+      }
+    },
   },
 }
 </script>

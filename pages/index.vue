@@ -462,8 +462,10 @@
   margin-bottom: 8px;
 }
 .mission-left h2 em { font-style: italic; color: var(--red); }
-.mission-left > p {
-  color: rgba(255,255,255,0.42);
+/* Not `> p`: the paragraph sits inside a wrapper <div>, and without this rule
+   it fell back to the global dark-grey text colour on the navy background. */
+.mission-left p {
+  color: rgba(255,255,255,0.6);
   font-size: 14px;
   line-height: 1.85;
   max-width: 380px;
@@ -518,7 +520,7 @@
 }
 .pillar p {
   font-size: 12px;
-  color: rgba(255,255,255,0.32);
+  color: rgba(255,255,255,0.55);
   line-height: 1.7;
 }
 
@@ -792,6 +794,7 @@
       <div class="hero-video-bg">
         <HlsVideo
           src="https://stream.fastpix.io/e17ad6d3-234f-4a29-9c8c-cc8f3d4f5a11.m3u8"
+          poster="/images/hero-poster.webp"
           :autoplay="true" :loop="true" :muted="true" :playsinline="true" preload="metadata"
         />
       </div>
@@ -818,7 +821,7 @@
     <!-- ── ABOUT ─────────────────────────────────────────── -->
     <section class="about">
       <div class="about-visual" data-aos="fade" data-aos-duration="800">
-        <img src="/eishi/stock_images/8.webp" alt="Eishi Group" />
+        <img src="/eishi/stock_images/8.webp" alt="Eishi Group" loading="lazy" decoding="async" />
         <div class="about-visual-tag">Est. Philippines · 2018</div>
       </div>
       <div class="about-content">
@@ -860,7 +863,7 @@
           :data-aos-delay="i * 60"
         >
           <div class="film-img-wrap">
-            <img :src="p.img" :alt="p.name" class="film-img" />
+            <img :src="p.img" :alt="p.name" class="film-img" loading="lazy" decoding="async" />
             <div class="film-cinematic" />
             <span class="film-num">{{ twoDigits(i + 1) }}</span>
             <div class="film-hover-title"><span>{{ p.name }}</span></div>
@@ -929,7 +932,7 @@
             :key="i"
             class="fan-card"
           >
-            <img :src="item.img" :alt="item.name" class="fan-card-img" />
+            <img :src="item.img" :alt="item.name" class="fan-card-img" loading="lazy" decoding="async" />
           </div>
 
           <div class="fan-caption">
@@ -1028,11 +1031,11 @@ export default {
 
     holdingCards() {
       return [
-        { route: '/business_holdings/feed_mill',               tag: 'Agriculture', name: this.t.feedMillDetails?.businessNameValue || 'Feed Mill',    location: this.t.sanJoseMunicipality || 'San Jose, Batangas',     img: '/eishi/feed_mill/images/Gemini_Generated_Image_6b94vl6b94vl6b94.png',                                                                    wide: true },
-        { route: '/business_holdings/car_rental',              tag: 'Transport',   name: this.t.carRental || 'Car Rental Business',                   location: this.t.carRentalLocation || 'Metro Manila',             img: '/eishi/car_rental/images/car01.png',                                                                     wide: false },
-        { route: '/business_holdings/batangas/poultry_farm',   tag: 'Agriculture', name: this.t.poultryFarm || 'Poultry Farm',                        location: this.t.sanJoseMunicipality || 'San Jose, Batangas',     img: '/eishi/batangas_tokyo_farm/images/Gemini_Generated_Image_pamyzvpamyzvpamy.png',                                                              wide: false },
-        { route: '/business_holdings/pangasinan_farm',         tag: 'Agriculture', name: this.t.pangasinanFarm || 'Pangasinan Farm',                   location: 'Balungao, Pangasinan · 240,500 m²',                    img: '/eishi/pangasinan_farm/images/Gemini_Generated_Image_cs6b9xcs6b9xcs6b.png',                      wide: false },
-        { route: '/business_holdings/kalinga_residential',     tag: 'Real Estate', name: this.t.residentialLands || 'Residential Lands',              location: this.t.tabukKalinganProvince || 'Tabuk, Kalinga · 42 lots', img: '/eishi/kalinga_residential/images/Gemini_Generated_Image_yuh9kbyuh9kbyuh9.png',                                                  wide: false },
+        { route: '/business_holdings/feed_mill',               tag: 'Agriculture', name: this.t.feedMillDetails?.businessNameValue || 'Feed Mill',    location: this.t.sanJoseMunicipality || 'San Jose, Batangas',     img: '/eishi/feed_mill/images/Gemini_Generated_Image_6b94vl6b94vl6b94.webp',                                                                    wide: true },
+        { route: '/business_holdings/car_rental',              tag: 'Transport',   name: this.t.carRental || 'Car Rental Business',                   location: this.t.carRentalLocation || 'Metro Manila',             img: '/eishi/car_rental/images/car01-portrait.webp',                                                                     wide: false },
+        { route: '/business_holdings/batangas/poultry_farm',   tag: 'Agriculture', name: this.t.poultryFarm || 'Poultry Farm',                        location: this.t.sanJoseMunicipality || 'San Jose, Batangas',     img: '/eishi/batangas_tokyo_farm/images/Gemini_Generated_Image_pamyzvpamyzvpamy.webp',                                                              wide: false },
+        { route: '/business_holdings/pangasinan_farm',         tag: 'Agriculture', name: this.t.pangasinanFarm || 'Pangasinan Farm',                   location: 'Balungao, Pangasinan · 240,500 m²',                    img: '/eishi/pangasinan_farm/images/Gemini_Generated_Image_cs6b9xcs6b9xcs6b.webp',                      wide: false },
+        { route: '/business_holdings/kalinga_residential',     tag: 'Real Estate', name: this.t.residentialLands || 'Residential Lands',              location: this.t.tabukKalinganProvince || 'Tabuk, Kalinga · 42 lots', img: '/eishi/kalinga_residential/images/Gemini_Generated_Image_yuh9kbyuh9kbyuh9.webp',                                                  wide: false },
         { route: '/business_holdings/cebu_condominium',        tag: 'Real Estate', name: this.t.cebuCondo || 'Cebu Condominiums',                     location: 'Cebu City CBD · 1,016 units',                          img: '/eishi/cebu_condo/images/20240626_094216.webp',                                                           wide: true },
       ]
     },

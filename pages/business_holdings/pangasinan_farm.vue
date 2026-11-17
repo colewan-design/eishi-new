@@ -32,7 +32,7 @@
 /* ── DETAILS TABLE ── */
 .pan-table { display: flex; flex-direction: column; }
 .pan-row { padding: 14px 0; display: flex; flex-direction: column; gap: 4px; }
-.pan-row-lbl { font-size: 0.65rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #929292; }
+.pan-row-lbl { font-size: 0.65rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #717171; }
 .pan-row-val { font-size: 0.92rem; font-weight: 500; color: #222222; }
 .pan-row-group { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 1px; background: #dddddd; }
 .pan-row-group .pan-row { background: #FFFFFF; border-bottom: none; padding: 14px 12px; }
@@ -73,7 +73,7 @@
 .pan-map-label::before { content: ''; display: block; width: 26px; height: 2px; background: #ff385c; border-radius: 1px; }
 .pan-map-title { font-size: clamp(1.2rem, 2vw, 1.75rem); font-weight: 700; color: #222222; letter-spacing: -0.01em; }
 .pan-map-wrapper { width: 100%; height: 460px; overflow: hidden; background: #f7f7f7; border-radius: 0; }
-.pan-map-footer { display: flex; align-items: center; gap: 8px; margin-top: 1rem; font-size: 0.75rem; font-weight: 500; color: #929292; }
+.pan-map-footer { display: flex; align-items: center; gap: 8px; margin-top: 1rem; font-size: 0.75rem; font-weight: 500; color: #717171; }
 .pan-map-dot { width: 5px; height: 5px; border-radius: 50%; background: #ff385c; flex-shrink: 0; }
 
 /* ── RELATED ── */
@@ -174,8 +174,8 @@
           Agriculture &mdash; Balungao, Pangasinan
         </p>
         <h1 class="pan-title" :class="{ in: ready }">
-          {{ t.pangasinanFarm?.split(' ').slice(0, 1).join(' ') || 'Pangasinan' }}<br />
-          <em>{{ t.pangasinanFarm?.split(' ').slice(1).join(' ') || 'Farm' }}</em>
+          {{ heroTitle[0] }}<template v-if="heroTitle[1]"><br />
+          <em>{{ heroTitle[1] }}</em></template>
         </h1>
         <div class="pan-hero-meta" :class="{ in: ready }">
           <span class="pan-location">
@@ -353,6 +353,7 @@
 <script>
 import { mapState } from 'pinia'
 import { useLanguageStore } from '~/stores/languageStore'
+import { splitHeroTitle } from '~/utils/heroTitle'
 import { gsap } from 'gsap'
 import ScrollTrigger from 'gsap/ScrollTrigger'
 import HlsVideo from '~/components/HlsVideo.vue'
@@ -387,6 +388,9 @@ export default {
 
   computed: {
     ...mapState(useLanguageStore, ['t']),
+    heroTitle() {
+      return splitHeroTitle(this.t.pangasinanFarm, 'Pangasinan Farm')
+    },
     translatedProperties() { return this.t.properties || [] },
   },
 

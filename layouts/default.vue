@@ -19,6 +19,8 @@ html, body {
   transition: 0.2s;
 }
 
+/* The splash animates with CSS alone, so it starts with the first paint and
+   always clears after about 1.6s, even when the JavaScript is slow or fails. */
 .splash-screen {
   position: fixed;
   inset: 0;
@@ -28,6 +30,7 @@ html, body {
   justify-content: center;
   overflow: hidden;
   background: #ffffff;
+  animation: splash-out 0.35s ease-in 1.3s forwards;
 }
 
 .splash-stage {
@@ -42,6 +45,7 @@ html, body {
   height: auto;
   object-fit: contain;
   display: block;
+  animation: splash-logo-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .splash-loader-track {
@@ -50,6 +54,7 @@ html, body {
   height: 2px;
   background: rgba(0, 0, 0, 0.12);
   overflow: hidden;
+  animation: splash-fade-in 0.4s ease-out 0.25s both;
 }
 
 .splash-loader-progress {
@@ -58,8 +63,34 @@ html, body {
   width: 100%;
   background: #000000;
   transform-origin: left center;
-  /* Start empty in the prerendered HTML; GSAP animates it once JS loads. */
   transform: scaleX(0);
+  animation: splash-progress 0.9s cubic-bezier(0.65, 0, 0.35, 1) 0.35s forwards;
+}
+
+@keyframes splash-logo-in {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: none; }
+}
+
+@keyframes splash-fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes splash-progress {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+
+@keyframes splash-out {
+  to { opacity: 0; visibility: hidden; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .splash-logo,
+  .splash-loader-track { animation: none; }
+  .splash-loader-progress { animation: none; transform: scaleX(1); }
+  .splash-screen { animation-delay: 0.5s; }
 }
 
 @media (max-width: 700px) {
@@ -155,7 +186,7 @@ html, body {
 <template>
   <v-app>
     <!-- Splash screen -->
-    <div v-if="showSplash" class="splash-screen">
+    <div v-if="showSplash" ref="splash" class="splash-screen" aria-hidden="true">
       <div class="splash-stage">
         <img src="/eishi/eishi_logo-removebg-preview.webp" alt="Eishi" class="splash-logo" />
         <div class="splash-loader-track">
@@ -163,6 +194,9 @@ html, body {
         </div>
       </div>
     </div>
+
+    <!-- Holiday greeting card, opens once the splash screen has finished -->
+    <GreetingCardModal :ready="!showSplash && showLayout" />
 
     <!-- FAB group -->
     <div class="fab-group">
@@ -206,7 +240,6 @@ html, body {
 <script>
 import { useLanguageStore } from '~/stores/languageStore'
 import { mapState } from 'pinia'
-import { gsap } from 'gsap'
 
 export default {
   name: 'DefaultLayout',
@@ -244,7 +277,7 @@ export default {
       this.flat = true
     }
     window.addEventListener('scroll', this.onScroll)
-    this.playSplashAnimation()
+    this.waitForSplash()
   },
 
   beforeUnmount() {
@@ -264,46 +297,22 @@ export default {
       this.fab = top > 60
     },
 
-    playSplashAnimation() {
-      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-      const tl = gsap.timeline({
-        onComplete: () => { this.showSplash = false },
-      })
-
-      if (prefersReducedMotion) {
-        tl.set('.splash-loader-progress', { scaleX: 1 })
-          .from('.splash-stage', { opacity: 0, duration: 0.35, ease: 'power1.out' })
-          .to('.splash-screen', { opacity: 0, duration: 0.3, ease: 'power1.inOut', delay: 0.45 })
-        return
-      }
-
-      tl.set('.splash-loader-progress', { scaleX: 0 })
-        .from('.splash-logo', {
-          opacity: 0,
-          y: 14,
-          duration: 0.9,
-          ease: 'power3.out',
+    // The splash fades out by itself (CSS). Once it has, remove it from the
+    // page so `showSplash` turns false for anything waiting on it.
+    waitForSplash() {
+      const splash = this.$refs.splash
+      const done = () => { this.showSplash = false }
+      if (!splash || getComputedStyle(splash).visibility === 'hidden') return done()
+      const fadeOut = splash.getAnimations?.().find(a => a.animationName === 'splash-out')
+      if (fadeOut) {
+        fadeOut.finished.then(done, done)
+      } else {
+        splash.addEventListener('animationend', (e) => {
+          if (e.target === splash) done()
         })
-        .from('.splash-loader-track', {
-          opacity: 0,
-          duration: 0.5,
-          ease: 'power2.out',
-        }, '-=0.45')
-        .to('.splash-loader-progress', {
-          scaleX: 1,
-          duration: 1.6,
-          ease: 'power2.inOut',
-        }, '-=0.2')
-        .to('.splash-stage', {
-          opacity: 0,
-          duration: 0.5,
-          ease: 'power2.inOut',
-        }, '+=0.2')
-        .to('.splash-screen', {
-          opacity: 0,
-          duration: 0.4,
-          ease: 'power2.out',
-        }, '-=0.25')
+      }
+      // In case CSS animations don't run at all.
+      setTimeout(done, 2500)
     },
 
     toggleAudio() {

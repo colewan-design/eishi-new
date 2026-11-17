@@ -771,13 +771,13 @@ export default {
           tag: this.t.poultryFarmingTag || 'Agriculture',
           title: this.t.poultryFarming || 'Poultry Farming',
           desc: this.t.poultryFarmingDesc || 'Vertically integrated poultry operations with focus on quality and sustainability.',
-          img: '/eishi/batangas_tokyo_farm/images/Gemini_Generated_Image_pamyzvpamyzvpamy.png',
+          img: '/eishi/batangas_tokyo_farm/images/Gemini_Generated_Image_pamyzvpamyzvpamy.webp',
         },
         {
           tag: this.t.legalServicesTag || 'Legal',
           title: this.t.legalServices || 'Legal Services',
           desc: this.t.legalServicesDesc || 'Cross-border legal consulting for Japanese and Filipino corporate ventures.',
-          img: '/eishi/legal_services/images/legal-services-placeholder.png',
+          img: '/eishi/legal_services/images/legal-services-placeholder.webp',
         },
       ]
     },

@@ -166,7 +166,7 @@
   font-size: 0.65rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: #929292;
+  color: #717171;
   font-weight: 600;
 }
 .car-row-val {
@@ -519,7 +519,7 @@
     <!-- ── HERO ── -->
     <section class="car-hero">
       <img
-        src="/eishi/car_rental/images/car01.png"
+        src="/eishi/car_rental/images/car01-portrait.webp"
         class="car-hero-img"
         :class="{ ready }"
         alt="Car Rental"
@@ -530,8 +530,8 @@
           Transport &mdash; Philippines
         </p>
         <h1 class="car-title" :class="{ in: ready }">
-          {{ t.carRental?.split(' ').slice(0, 1).join(' ') || 'Car' }}<br />
-          <em>{{ t.carRental?.split(' ').slice(1).join(' ') || 'Rental' }}</em>
+          {{ heroTitle[0] }}<template v-if="heroTitle[1]"><br />
+          <em>{{ heroTitle[1] }}</em></template>
         </h1>
         <div class="car-hero-meta" :class="{ in: ready }">
           <span class="car-location">
@@ -700,6 +700,7 @@
 <script>
 import { mapState } from 'pinia'
 import { useLanguageStore } from '~/stores/languageStore'
+import { splitHeroTitle } from '~/utils/heroTitle'
 import { gsap } from 'gsap'
 import ScrollTrigger from 'gsap/ScrollTrigger'
 gsap.registerPlugin(ScrollTrigger)
@@ -714,7 +715,7 @@ export default {
       lightboxIndex: 0,
 
       images: [
-        '/eishi/car_rental/images/car01.png',
+        '/eishi/car_rental/images/car01-portrait.webp',
         '/eishi/car_rental/images/car02.webp',
         '/eishi/car_rental/images/car03.webp',
         '/eishi/car_rental/images/car04.webp',
@@ -724,6 +725,9 @@ export default {
 
   computed: {
     ...mapState(useLanguageStore, ['t']),
+    heroTitle() {
+      return splitHeroTitle(this.t.carRental, 'Car Rental')
+    },
     translatedProperties() { return this.t.properties || [] },
   },
 

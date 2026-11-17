@@ -1,5 +1,15 @@
 @import './base.css';
-@import 'animate.css';
+
+/* AOS hides every [data-aos] element until its script has run. If the
+   JavaScript is slow (or fails), show them after a moment anyway instead of
+   leaving blank sections. Once AOS marks an element `aos-init`, it takes over. */
+[data-aos]:not(.aos-init) {
+  animation: aos-fallback-show 0s linear 2.5s forwards;
+}
+
+@keyframes aos-fallback-show {
+  to { opacity: 1; transform: none; }
+}
 
 :root {
   --color-primary:          #ff385c;

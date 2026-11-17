@@ -13,8 +13,6 @@
 </template>
 
 <script>
-import Hls from 'hls.js'
-
 export default {
   name: 'HlsVideo',
   inheritAttrs: false,
@@ -34,10 +32,13 @@ export default {
   },
 
   mounted() {
+    this.watchVisibility()
     this.initHls()
   },
 
   beforeUnmount() {
+    this.unmounted = true
+    this.observer?.disconnect()
     this.destroyHls()
   },
 
@@ -49,14 +50,44 @@ export default {
   },
 
   methods: {
-    initHls() {
+    // Background videos stop playing and downloading while scrolled out of
+    // view (they otherwise keep streaming in the background, competing with the
+    // rest of the page on slow connections) and resume when they come back.
+    watchVisibility() {
+      const video = this.$refs.videoEl
+      this.onScreen = true
+      if (!this.autoplay || !video || !('IntersectionObserver' in window)) return
+      this.observer = new IntersectionObserver(([entry]) => {
+        this.onScreen = entry.isIntersecting
+        if (entry.isIntersecting) {
+          this.hls?.startLoad()
+          if (this.hls || video.src) video.play().catch(() => {})
+        } else {
+          video.pause()
+          this.hls?.stopLoad()
+        }
+      })
+      this.observer.observe(video)
+    },
+
+    async initHls() {
       const video = this.$refs.videoEl
       if (!video) return
 
+      const src = this.src
+      // hls.js is only fetched when a video is actually on the page, so it
+      // doesn't weigh down pages without one.
+      const { default: Hls } = await import('hls.js')
+      if (this.unmounted || src !== this.src) return
+
       if (Hls.isSupported()) {
         this.hls = new Hls({
-          autoStartLoad: true,
+          // Wait for the video to be on screen (see watchVisibility).
+          autoStartLoad: this.onScreen,
           startLevel: -1,
+          // These are looping background videos; 10s of buffer is plenty and
+          // leaves bandwidth for the rest of the page.
+          maxBufferLength: 10,
           // FastPix's cdn.fastpix.io answers with a 301 to cdn.fastpix.com that
           // lacks CORS headers, so browsers block every segment. Request the
           // final host directly.
@@ -66,13 +97,19 @@ export default {
         })
         this.hls.loadSource(this.src)
         this.hls.attachMedia(video)
-        this.hls.on(Hls.Events.MANIFEST_PARSED, () => {
-          if (this.autoplay) video.play().catch(() => {})
+        this.hls.on(Hls.Events.MANIFEST_PARSED, (_event, data) => {
+          // Phones get at most ~540p. The 1080p stream would otherwise compete
+          // with the page itself on mobile data.
+          if (window.matchMedia('(max-width: 767px)').matches) {
+            const cap = data.levels.reduce((best, level, i) => (level.height && level.height <= 540 ? i : best), -1)
+            if (cap >= 0) this.hls.autoLevelCapping = cap
+          }
+          if (this.autoplay && this.onScreen) video.play().catch(() => {})
         })
       } else if (video.canPlayType('application/vnd.apple.mpegurl')) {
         // Safari native HLS
         video.src = this.src
-        if (this.autoplay) video.play().catch(() => {})
+        if (this.autoplay && this.onScreen) video.play().catch(() => {})
       }
     },
 

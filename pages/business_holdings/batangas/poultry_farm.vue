@@ -32,7 +32,7 @@
 /* ── DETAILS TABLE ── */
 .pf-table { display: flex; flex-direction: column; }
 .pf-row { padding: 14px 0; display: flex; flex-direction: column; gap: 4px; }
-.pf-row-lbl { font-size: 0.65rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #929292; }
+.pf-row-lbl { font-size: 0.65rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #717171; }
 .pf-row-val { font-size: 0.92rem; font-weight: 500; color: #222222; }
 
 /* ── VIDEO ── */
@@ -70,7 +70,7 @@
 .pf-map-label::before { content: ''; display: block; width: 26px; height: 2px; background: #ff385c; border-radius: 1px; }
 .pf-map-title { font-size: clamp(1.2rem, 2vw, 1.75rem); font-weight: 700; color: #222222; letter-spacing: -0.01em; }
 .pf-map-wrapper { width: 100%; height: 460px; overflow: hidden; background: #f7f7f7; border-radius: 0; }
-.pf-map-footer { display: flex; align-items: center; gap: 8px; margin-top: 1rem; font-size: 0.75rem; font-weight: 500; color: #929292; }
+.pf-map-footer { display: flex; align-items: center; gap: 8px; margin-top: 1rem; font-size: 0.75rem; font-weight: 500; color: #717171; }
 .pf-map-dot { width: 5px; height: 5px; border-radius: 50%; background: #ff385c; flex-shrink: 0; }
 
 /* ── RELATED ── */
@@ -156,7 +156,7 @@
     <!-- ── HERO ── -->
     <section class="pf-hero">
       <img
-        src="/eishi/batangas_tokyo_farm/images/Gemini_Generated_Image_pamyzvpamyzvpamy.png"
+        src="/eishi/batangas_tokyo_farm/images/Gemini_Generated_Image_pamyzvpamyzvpamy.webp"
         class="pf-hero-img"
         :class="{ ready }"
         alt="Batangas Poultry Farm"
@@ -167,8 +167,8 @@
           Agriculture &mdash; San Jose, Batangas
         </p>
         <h1 class="pf-title" :class="{ in: ready }">
-          {{ t.batangasPoultry?.split(' ').slice(0, -1).join(' ') || 'Poultry' }}<br />
-          <em>{{ t.batangasPoultry?.split(' ').slice(-1)[0] || 'Farm' }}</em>
+          {{ heroTitle[0] }}<template v-if="heroTitle[1]"><br />
+          <em>{{ heroTitle[1] }}</em></template>
         </h1>
         <div class="pf-hero-meta" :class="{ in: ready }">
           <span class="pf-location">
@@ -302,6 +302,7 @@
 <script>
 import { mapState } from 'pinia'
 import { useLanguageStore } from '~/stores/languageStore'
+import { splitHeroTitle } from '~/utils/heroTitle'
 import { gsap } from 'gsap'
 import ScrollTrigger from 'gsap/ScrollTrigger'
 import HlsVideo from '~/components/HlsVideo.vue'
@@ -322,6 +323,9 @@ export default {
 
   computed: {
     ...mapState(useLanguageStore, ['t']),
+    heroTitle() {
+      return splitHeroTitle(this.t.batangasPoultry, 'Poultry Farm')
+    },
     translatedProperties() { return this.t.properties || [] },
     translatedSections()   { return this.t.poultry_sections || [] },
   },

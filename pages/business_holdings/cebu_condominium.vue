@@ -197,7 +197,7 @@
   font-size: 0.65rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: #929292;
+  color: #717171;
   font-weight: 600;
 }
 .cebu-row-val {
@@ -403,7 +403,7 @@
 .cebu-map-block-addr {
   font-size: 0.75rem;
   font-weight: 400;
-  color: #929292;
+  color: #717171;
   letter-spacing: 0.02em;
 }
 .cebu-map-wrapper {
@@ -418,7 +418,7 @@
   padding: 0.9rem 1.5rem;
   font-size: 0.72rem;
   font-weight: 500;
-  color: #929292;
+  color: #717171;
   letter-spacing: 0.03em;
 }
 .cebu-map-dot {
@@ -646,8 +646,8 @@
           Real Estate &mdash; Cebu City
         </p>
         <h1 class="cebu-title" :class="{ in: ready }">
-          {{ t.cebuCondo?.split(' ').slice(0, 1).join(' ') || 'Cebu' }}<br />
-          <em>{{ t.cebuCondo?.split(' ').slice(1).join(' ') || 'Condominium' }}</em>
+          {{ heroTitle[0] }}<template v-if="heroTitle[1]"><br />
+          <em>{{ heroTitle[1] }}</em></template>
         </h1>
         <div class="cebu-hero-bottom" :class="{ in: ready }">
           <span class="cebu-location">
@@ -857,6 +857,7 @@
 <script>
 import { mapState } from 'pinia'
 import { useLanguageStore } from '~/stores/languageStore'
+import { splitHeroTitle } from '~/utils/heroTitle'
 import { gsap } from 'gsap'
 import ScrollTrigger from 'gsap/ScrollTrigger'
 import HlsVideo from '~/components/HlsVideo.vue'
@@ -897,6 +898,9 @@ export default {
 
   computed: {
     ...mapState(useLanguageStore, ['t']),
+    heroTitle() {
+      return splitHeroTitle(this.t.cebuCondo, 'Cebu Condominium')
+    },
     translatedProperties() { return this.t.properties || [] },
   },
 

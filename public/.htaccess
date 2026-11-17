@@ -14,4 +14,25 @@ ErrorDocument 404 /404.html
   # One hostname for search engines: send www to the bare domain.
   RewriteCond %{HTTP_HOST} ^www\.eishipartners\.com$ [NC]
   RewriteRule ^(.*)$ https://eishipartners.com/$1 [R=301,L]
+
+  # The old /business_holdings/ page was removed; the holdings tour is on
+  # /property/. Only that exact URL: the holdings' own pages under
+  # /business_holdings/<name>/ are untouched. (Deploys don't delete old files,
+  # so without this the server would keep serving the old page.)
+  RewriteRule ^business_holdings/?$ /property/ [R=301,L]
+</IfModule>
+
+<IfModule mod_headers.c>
+  # Browsers remember to use https only (1 year). Subdomains are not included.
+  Header always set Strict-Transport-Security "max-age=31536000"
+  Header always set X-Content-Type-Options "nosniff"
+  # Don't allow other sites to show these pages in a frame (clickjacking).
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
+
+  # Files in /_nuxt/ have a content hash in their name, so a new build always
+  # gets new names and these can be cached for a year.
+  SetEnvIf Request_URI "^/_nuxt/" NUXT_HASHED_ASSET
+  Header set Cache-Control "public, max-age=31536000, immutable" env=NUXT_HASHED_ASSET
 </IfModule>

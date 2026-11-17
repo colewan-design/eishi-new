@@ -13,6 +13,14 @@
   -webkit-backdrop-filter: blur(12px);
 }
 
+/* Pages that are dark all the way down keep the light links on a dark bar. */
+.nav-bar.scrolled-bar--dark {
+  background: rgba(11,15,22,0.72) !important;
+  box-shadow: 0 1px 0 rgba(255,255,255,0.06) !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
 /* ── Desktop nav row ─────────────────────────────────── */
 .desktop-nav-row {
   display: flex;
@@ -186,7 +194,7 @@
 }
 .mobile-lang.light .mlang-btn { color: rgba(255,255,255,0.85); }
 .mobile-lang.dark  .mlang-btn { color: #6a6a6a; }
-.mobile-lang .mlang-btn.active { color: #ffffff; background: #ff385c; }
+.mobile-lang .mlang-btn.active { color: #ffffff; background: #e00b41; }
 
 .hamburger-btn {
   display: flex;
@@ -228,13 +236,18 @@
   overflow-y: auto;
   opacity: 0;
   transform: translateX(-100%);
-  transition: opacity 350ms cubic-bezier(0.4,0,0.2,1), transform 350ms cubic-bezier(0.4,0,0.2,1);
+  /* visibility keeps the closed menu's links out of the Tab order; it switches
+     only after the slide-out has finished. */
+  visibility: hidden;
+  transition: opacity 350ms cubic-bezier(0.4,0,0.2,1), transform 350ms cubic-bezier(0.4,0,0.2,1), visibility 0s linear 350ms;
   pointer-events: none;
 }
 
 .mobile-drawer.open {
   opacity: 1;
   transform: none;
+  visibility: visible;
+  transition: opacity 350ms cubic-bezier(0.4,0,0.2,1), transform 350ms cubic-bezier(0.4,0,0.2,1), visibility 0s;
   pointer-events: auto;
 }
 
@@ -360,7 +373,8 @@
 
 .dlang-btn.active {
   color: #ffffff;
-  background: #ff385c;
+  /* Darker than the brand pink so the small white label stays readable. */
+  background: #e00b41;
 }
 
 .dlang-btn:hover:not(.active) {
@@ -373,14 +387,14 @@
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: #929292;
+  color: #717171;
 }
 </style>
 
 <template>
   <div>
     <v-app-bar app flat elevation="0" class="nav-bar"
-      :class="{ 'scrolled-bar': scrolled }"
+      :class="{ 'scrolled-bar': scrolled && !onDarkPage, 'scrolled-bar--dark': scrolled && onDarkPage }"
       height="auto" style="background: transparent">
 
       <!-- ── Desktop ──────────────────────────────────── -->
@@ -444,7 +458,9 @@
           <button class="hamburger-btn"
             :class="[{ open: menuOpen }, isLight ? 'light' : 'dark']"
             @click="menuOpen = !menuOpen"
-            aria-label="Toggle menu">
+            aria-label="Toggle menu"
+            aria-controls="mobile-drawer"
+            :aria-expanded="menuOpen ? 'true' : 'false'">
             <span class="ham-line" />
             <span class="ham-line" />
             <span class="ham-line" />
@@ -455,7 +471,7 @@
 
     <!-- ── Mobile drawer (teleported) ─────────────────── -->
     <Teleport to="body">
-      <div class="mobile-drawer" :class="{ open: menuOpen }">
+      <div id="mobile-drawer" class="mobile-drawer" :class="{ open: menuOpen }">
         <div class="drawer-top">
           <img src="/eishi/eishi_logo-removebg-preview.webp" alt="Eishi" class="drawer-logo" />
           <div class="drawer-top-right">
@@ -508,8 +524,14 @@ export default {
   computed: {
     ...mapState(useLanguageStore, ['selectedLanguage', 't']),
 
+    // The holdings tour (/property) is dark from top to bottom.
+    onDarkPage() {
+      return this.$route.name === 'property'
+    },
+
     isLight() {
-      return ['index', 'property'].includes(this.$route.name) && !this.scrolled
+      if (this.onDarkPage) return true
+      return this.$route.name === 'index' && !this.scrolled
     },
 
     navItems() {

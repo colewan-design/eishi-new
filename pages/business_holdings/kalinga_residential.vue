@@ -166,7 +166,7 @@
   font-size: 0.65rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: #929292;
+  color: #717171;
   font-weight: 600;
 }
 .kal-row-val {
@@ -328,7 +328,7 @@
   margin-top: 1rem;
   font-size: 0.75rem;
   font-weight: 500;
-  color: #929292;
+  color: #717171;
   letter-spacing: 0.03em;
 }
 .kal-map-dot {
@@ -551,8 +551,8 @@
           Real Estate &mdash; Tabuk City, Kalinga
         </p>
         <h1 class="kal-title" :class="{ in: ready }">
-          {{ t.residentialLands?.split(' ').slice(0, 1).join(' ') || 'Residential' }}<br />
-          <em>{{ t.residentialLands?.split(' ').slice(1).join(' ') || 'Lands' }}</em>
+          {{ heroTitle[0] }}<template v-if="heroTitle[1]"><br />
+          <em>{{ heroTitle[1] }}</em></template>
         </h1>
         <div class="kal-hero-meta" :class="{ in: ready }">
           <span class="kal-location">
@@ -708,6 +708,7 @@
 <script>
 import { mapState } from 'pinia'
 import { useLanguageStore } from '~/stores/languageStore'
+import { splitHeroTitle } from '~/utils/heroTitle'
 import { gsap } from 'gsap'
 import ScrollTrigger from 'gsap/ScrollTrigger'
 import MapboxMap from '~/components/MapboxMap.vue'
@@ -733,6 +734,9 @@ export default {
 
   computed: {
     ...mapState(useLanguageStore, ['t']),
+    heroTitle() {
+      return splitHeroTitle(this.t.residentialLands, 'Residential Lands')
+    },
     translatedProperties() { return this.t.properties || [] },
   },
 

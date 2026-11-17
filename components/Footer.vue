@@ -123,7 +123,7 @@
 .footer-mark {
   font-size: 0.8125rem;
   font-style: italic;
-  color: #929292;
+  color: #717171;
 }
 
 /* ── Vuetify overrides ───────────────────────────────── */

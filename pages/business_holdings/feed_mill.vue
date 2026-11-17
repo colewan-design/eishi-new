@@ -168,7 +168,7 @@
   font-size: 0.65rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: #929292;
+  color: #717171;
   font-weight: 600;
 }
 .fm-row-val {
@@ -497,8 +497,8 @@
           Agriculture &mdash; San Jose, Batangas
         </p>
         <h1 class="fm-title" :class="{ in: ready }">
-          {{ t.feedMillDetails?.businessNameValue || 'Feed' }}<br />
-          <em>Mill</em>
+          {{ heroTitle[0] }}<template v-if="heroTitle[1]"><br />
+          <em>{{ heroTitle[1] }}</em></template>
         </h1>
         <div class="fm-hero-meta" :class="{ in: ready }">
           <span class="fm-location">
@@ -655,6 +655,7 @@
 <script>
 import { mapState } from 'pinia'
 import { useLanguageStore } from '~/stores/languageStore'
+import { splitHeroTitle } from '~/utils/heroTitle'
 import { gsap } from 'gsap'
 import ScrollTrigger from 'gsap/ScrollTrigger'
 gsap.registerPlugin(ScrollTrigger)
@@ -673,6 +674,9 @@ export default {
 
   computed: {
     ...mapState(useLanguageStore, ['t']),
+    heroTitle() {
+      return splitHeroTitle(this.t.feedMillDetails?.businessNameValue, 'Feed Mill')
+    },
 
     translatedProperties() {
       return this.t.properties || []

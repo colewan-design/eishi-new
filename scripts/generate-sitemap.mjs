@@ -22,16 +22,13 @@ const ROUTE_META = {
   '/': { changefreq: 'weekly', priority: '1.0' },
   '/about': { changefreq: 'monthly', priority: '0.8' },
   '/property': { changefreq: 'monthly', priority: '0.8' },
-  '/business_holdings': { changefreq: 'monthly', priority: '0.8' },
   '/partnership_opportunities': { changefreq: 'monthly', priority: '0.8' },
   '/contact': { changefreq: 'yearly', priority: '0.7' },
 }
 
 // Pages kept out of the sitemap. Keep in sync with `noindex` routes in
 // composables/useRouteSeo.ts.
-const EXCLUDED_ROUTES = new Set([
-  '/business_holdings', // legacy page with placeholder photos
-])
+const EXCLUDED_ROUTES = new Set([])
 
 function escapeXml(value) {
   return value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')

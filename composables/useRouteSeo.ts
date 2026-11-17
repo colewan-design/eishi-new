@@ -29,7 +29,11 @@ const SITE_NAME = 'EISHI Partners'
 // absolute canonical / og:url / og:image URLs.
 const FALLBACK_SITE_URL = 'https://eishipartners.com'
 const LOGO_PATH = '/eishi/eishi_logo-removebg-preview.webp'
-const DEFAULT_IMAGE = '/eishi/stock_images/8.webp'
+// Share images are 1200x630 JPGs (public/og/), the size and format every
+// social network accepts for large link previews.
+const DEFAULT_IMAGE = '/og/home.jpg'
+const OG_IMAGE_WIDTH = '1200'
+const OG_IMAGE_HEIGHT = '630'
 const DEFAULT_KEYWORDS =
   'EISHI Partners, Eishi Holdings, Philippines real estate, agriculture investments, poultry farm, feed mill, Cebu condominium, Kalinga residential land'
 
@@ -42,7 +46,7 @@ const HOME_CRUMB: Record<Language, string> = { Japanese: 'ホーム', English: '
 
 const ROUTES: Record<string, RouteSeoConfig> = {
   '/': {
-    image: '/eishi/stock_images/8.webp',
+    image: '/og/home.jpg',
     keywords:
       'Filipino Japanese investment company, Philippines holdings group, EISHI Partners, agriculture and real estate Philippines',
     fullTitle: true,
@@ -60,7 +64,7 @@ const ROUTES: Record<string, RouteSeoConfig> = {
     },
   },
   '/about': {
-    image: '/eishi/pexels-rickyrecap-1662159.webp',
+    image: '/og/about.jpg',
     keywords:
       'about EISHI Partners, Filipino Japanese company, Eishi business profile, Philippines investment group',
     schemaType: 'AboutPage',
@@ -78,7 +82,7 @@ const ROUTES: Record<string, RouteSeoConfig> = {
     },
   },
   '/contact': {
-    image: '/eishi/stock_images/2.avif',
+    image: '/og/contact.jpg',
     keywords:
       'contact EISHI Partners, property inquiry Philippines, investment partnership contact, Eishi office Benguet',
     schemaType: 'ContactPage',
@@ -96,7 +100,7 @@ const ROUTES: Record<string, RouteSeoConfig> = {
     },
   },
   '/property': {
-    image: '/eishi/pangasinan_farm/images/dji_fly_20250311_152206_0041_1741678733665_photo.webp',
+    image: '/og/property.jpg',
     keywords:
       'Philippines properties, business holdings Philippines, agricultural assets, Cebu condominium, Kalinga residential lands',
     schemaType: 'CollectionPage',
@@ -115,7 +119,7 @@ const ROUTES: Record<string, RouteSeoConfig> = {
     crumb: { Japanese: '運営・管理物件', English: 'Our Business' },
   },
   '/partnership_opportunities': {
-    image: '/images/1732160491688.webp',
+    image: '/og/partnership-opportunities.jpg',
     keywords:
       'partnership opportunities Philippines, business collaboration, EISHI Partners partnership, government collaboration',
     ja: {
@@ -131,28 +135,8 @@ const ROUTES: Record<string, RouteSeoConfig> = {
       imageAlt: 'Partnership opportunities with EISHI Partners',
     },
   },
-  // Legacy page: not linked from the site and still uses placeholder photos.
-  // Kept reachable, but out of search results until it has real content.
-  '/business_holdings': {
-    image: '/images/25101.webp',
-    keywords:
-      'business holdings portfolio, Eishi assets, poultry farm Philippines, feed mill Philippines, Philippine property portfolio',
-    noindex: true,
-    ja: {
-      title: '事業ポートフォリオ',
-      description:
-        '養鶏、飼料生産、土地開発、コンドミニアム、運輸サービスにわたるEISHI Partnersの事業ポートフォリオ。',
-      imageAlt: 'EISHI Partners 事業ポートフォリオ',
-    },
-    en: {
-      title: 'Business Holdings Portfolio',
-      description:
-        'Review the EISHI Partners portfolio across poultry farming, feed production, land development, condominiums, and transport services.',
-      imageAlt: 'EISHI Partners business holdings portfolio',
-    },
-  },
   '/business_holdings/feed_mill': {
-    image: '/eishi/feed_mill/images/new-hero.jpeg',
+    image: '/og/feed-mill.jpg',
     keywords:
       'feed mill Batangas, San Jose Batangas feed mill, Eishi agriculture, integrated food production Philippines',
     type: 'article',
@@ -172,7 +156,7 @@ const ROUTES: Record<string, RouteSeoConfig> = {
     },
   },
   '/business_holdings/car_rental': {
-    image: '/eishi/car_rental/images/car01.webp',
+    image: '/og/car-rental.jpg',
     keywords:
       'car rental Metro Manila, Eishi car rental, transport business Philippines, business holdings transport',
     type: 'article',
@@ -192,7 +176,7 @@ const ROUTES: Record<string, RouteSeoConfig> = {
     },
   },
   '/business_holdings/batangas/poultry_farm': {
-    image: '/eishi/batangas_tokyo_farm/images/Poultry Building/2.jpg',
+    image: '/og/poultry-farm.jpg',
     keywords:
       'Batangas poultry farm, San Jose Batangas agriculture, Eishi poultry farm, poultry investment Philippines',
     type: 'article',
@@ -212,7 +196,7 @@ const ROUTES: Record<string, RouteSeoConfig> = {
     },
   },
   '/business_holdings/pangasinan_farm': {
-    image: '/eishi/pangasinan_farm/images/dji_fly_20250311_152206_0041_1741678733665_photo.webp',
+    image: '/og/property.jpg',
     keywords:
       'Pangasinan farm, Balungao Pangasinan property, Eishi farm Philippines, agricultural land Philippines',
     type: 'article',
@@ -232,7 +216,7 @@ const ROUTES: Record<string, RouteSeoConfig> = {
     },
   },
   '/business_holdings/kalinga_residential': {
-    image: '/eishi/kalinga_residential/images/DJI_0595-min.webp',
+    image: '/og/kalinga-residential.jpg',
     keywords:
       'Kalinga residential lands, Tabuk real estate, residential lots Kalinga, Eishi land development',
     type: 'article',
@@ -252,7 +236,7 @@ const ROUTES: Record<string, RouteSeoConfig> = {
     },
   },
   '/business_holdings/cebu_condominium': {
-    image: '/eishi/cebu_condo/images/20240626_094939.webp',
+    image: '/og/cebu-condominium.jpg',
     keywords:
       'Cebu condominium, Cebu City property investment, Eishi condo holdings, Philippines real estate Cebu',
     type: 'article',
@@ -272,7 +256,7 @@ const ROUTES: Record<string, RouteSeoConfig> = {
     },
   },
   '/tour/cebu-condominium': {
-    image: '/eishi/cebu_condo/images/20240626_094939.webp',
+    image: '/og/cebu-condominium.jpg',
     keywords:
       'Cebu condominium virtual tour, condo property tour Cebu, Eishi property tour',
     type: 'article',
@@ -292,7 +276,7 @@ const ROUTES: Record<string, RouteSeoConfig> = {
     },
   },
   '/tour/batangas-poultry-farm': {
-    image: '/eishi/batangas_tokyo_farm/images/Poultry Building/2.jpg',
+    image: '/og/poultry-farm.jpg',
     keywords:
       'Batangas farm virtual tour, poultry farm tour Philippines, Eishi virtual property tour',
     type: 'article',
@@ -468,6 +452,9 @@ export function useRouteSeo() {
         { property: 'og:description', content: localized.description },
         { property: 'og:url', content: canonicalUrl },
         { property: 'og:image', content: imageUrl },
+        { property: 'og:image:width', content: OG_IMAGE_WIDTH },
+        { property: 'og:image:height', content: OG_IMAGE_HEIGHT },
+        { property: 'og:image:type', content: 'image/jpeg' },
         { property: 'og:image:alt', content: localized.imageAlt },
         { property: 'og:locale', content: locale.ogLocale },
         { property: 'og:locale:alternate', content: altLocale.ogLocale },

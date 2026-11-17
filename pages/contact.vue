@@ -195,6 +195,8 @@
   margin: 0 0 20px 0;
 }
 .form-headline em { font-style: italic; color: var(--red); }
+/* Japanese fonts have no italics; the browser would just slant them. */
+html[lang="ja"] .form-headline em { font-style: normal; }
 
 .form-body {
   font-size: 14px;
@@ -302,6 +304,28 @@
   text-align: center;
 }
 
+.form-error {
+  margin-top: 18px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: #FCA5A5;
+  text-align: center;
+}
+
+.form-error a {
+  color: inherit;
+  text-decoration: underline;
+}
+
+/* Spam trap: kept out of sight and out of the tab order. */
+.field-trap {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
 @media (max-width: 900px) {
   .contact-form-inner { grid-template-columns: 1fr; gap: 48px; }
   .contact-form-section { padding: 64px 32px; }
@@ -318,15 +342,17 @@
           <div>
             <div class="section-label" data-aos="fade-up">
               <div class="section-label-line" />
-              <span>{{ t.contactLabel || 'Get In Touch' }}</span>
+              <span>{{ t.contactForm?.eyebrow || 'Get In Touch' }}</span>
             </div>
-            <h1 class="contact-hero-h1" data-aos="fade-up" data-aos-delay="80">Contact <em>Us</em></h1>
+            <h1 class="contact-hero-h1" data-aos="fade-up" data-aos-delay="80">
+              {{ t.contactForm?.heroTitle || 'Contact' }}<template v-if="heroTitleEm">{{ ' ' }}<em>{{ heroTitleEm }}</em></template>
+            </h1>
             <p class="contact-hero-lead" data-aos="fade-up" data-aos-delay="160">
               {{ t.contactForm?.heroSubtitle || 'Reach out and let us know how we can help you build your next venture.' }}
             </p>
           </div>
           <div class="contact-hero-visual" data-aos="fade-left" data-aos-duration="800">
-            <img src="/eishi/stock_images/2.avif" alt="Eishi Office" loading="eager" />
+            <img src="/eishi/stock_images/2.avif" :alt="t.contactForm?.heroImageAlt || 'Eishi office'" loading="eager" />
           </div>
         </div>
       </div>
@@ -342,7 +368,7 @@
           </div>
           <div class="channel-label">{{ t.contactForm?.phoneLabel || 'Phone' }}</div>
           <p class="channel-value">+63 (917)-575-5044</p>
-          <p class="channel-sub">Mon–Fri, 9AM–6PM PHT</p>
+          <p class="channel-sub">{{ t.contactForm?.phoneHours || 'Mon–Fri, 9AM–6PM PHT' }}</p>
         </div>
 
         <div class="channel-block" data-aos="fade-up" data-aos-delay="60">
@@ -360,7 +386,7 @@
           </div>
           <div class="channel-label">{{ t.contactForm?.addressLabel || 'Address' }}</div>
           <p class="channel-value">JC 81 KM5, Pico,<br />La Trinidad, Benguet</p>
-          <p class="channel-sub">Mon–Sat: 9AM–6PM<br />Sunday: Closed</p>
+          <p class="channel-sub">{{ t.contactForm?.officeHours || 'Mon–Sat: 9AM–6PM' }}<br />{{ t.contactForm?.officeClosed || 'Sunday: Closed' }}</p>
         </div>
 
       </div>
@@ -375,7 +401,7 @@
           <div>
             <div class="section-label light" data-aos="fade-up">
               <div class="section-label-line" />
-              <span>Send a Message</span>
+              <span>{{ t.contactForm?.formEyebrow || 'Send a Message' }}</span>
             </div>
             <h2 class="form-headline" data-aos="fade-up" data-aos-delay="80">
               {{ t.contactForm?.formTitle || "Let's Start a" }}<br />
@@ -391,38 +417,53 @@
             <form class="form-fields" @submit.prevent="submitForm">
 
               <div class="field-group">
-                <label class="field-label">{{ t.contactForm?.nameLabel || 'Full Name' }}</label>
-                <input v-model="form.name" class="field-input" type="text" :placeholder="t.contactForm?.namePlaceholder || 'Your full name'" required />
+                <label class="field-label" for="contact-name">{{ t.contactForm?.nameLabel || 'Full Name' }}</label>
+                <input id="contact-name" v-model="form.name" class="field-input" type="text" name="name" autocomplete="name" maxlength="100" :placeholder="t.contactForm?.namePlaceholder || 'Your full name'" required />
               </div>
 
               <div class="field-group">
-                <label class="field-label">{{ t.contactForm?.emailLabel || 'Email' }}</label>
-                <input v-model="form.email" class="field-input" type="email" :placeholder="t.contactForm?.emailPlaceholder || 'your@email.com'" required />
+                <label class="field-label" for="contact-email">{{ t.contactForm?.emailLabel || 'Email' }}</label>
+                <input id="contact-email" v-model="form.email" class="field-input" type="email" name="email" autocomplete="email" maxlength="254" :placeholder="t.contactForm?.emailPlaceholder || 'your@email.com'" required />
               </div>
 
               <div class="field-group">
-                <label class="field-label">{{ t.contactForm?.phoneLabel || 'Phone' }}</label>
-                <input v-model="form.phone" class="field-input" type="tel" :placeholder="t.contactForm?.phonePlaceholder || '+63 (9XX) XXX-XXXX'" />
+                <label class="field-label" for="contact-phone">{{ t.contactForm?.phoneLabel || 'Phone' }}</label>
+                <input id="contact-phone" v-model="form.phone" class="field-input" type="tel" name="phone" autocomplete="tel" maxlength="40" :placeholder="t.contactForm?.phonePlaceholder || '+63 (9XX) XXX-XXXX'" />
               </div>
 
               <div class="field-group">
-                <label class="field-label">{{ t.contactForm?.subjectLabel || 'Subject' }}</label>
-                <input v-model="form.subject" class="field-input" type="text" :placeholder="t.contactForm?.subjectPlaceholder || 'How can we help you?'" />
+                <label class="field-label" for="contact-subject">{{ t.contactForm?.subjectLabel || 'Subject' }}</label>
+                <input id="contact-subject" v-model="form.subject" class="field-input" type="text" name="subject" maxlength="150" :placeholder="t.contactForm?.subjectPlaceholder || 'How can we help you?'" />
               </div>
 
               <div class="field-group">
-                <label class="field-label">{{ t.contactForm?.messageLabel || 'Message' }}</label>
-                <textarea v-model="form.message" class="field-input field-textarea" :placeholder="t.contactForm?.messagePlaceholder || 'Tell us more about your inquiry...'" required />
+                <label class="field-label" for="contact-message">{{ t.contactForm?.messageLabel || 'Message' }}</label>
+                <textarea id="contact-message" v-model="form.message" class="field-input field-textarea" name="message" maxlength="5000" :placeholder="t.contactForm?.messagePlaceholder || 'Tell us more about your inquiry...'" required />
+              </div>
+
+              <!-- Spam trap: hidden from people, often filled in by bots. -->
+              <div class="field-trap" aria-hidden="true">
+                <label for="contact-website">Website</label>
+                <input id="contact-website" v-model="honeypot" type="text" name="website" tabindex="-1" autocomplete="off" />
               </div>
 
               <button type="submit" class="submit-btn" :disabled="submitting">
-                {{ submitting ? 'Sending…' : (t.contactForm?.submitLabel || 'Send Message') }}
+                {{ submitting ? (t.contactForm?.sendingLabel || 'Sending…') : (t.contactForm?.submitLabel || 'Send Message') }}
                 <span class="btn-arr" />
               </button>
 
-              <p v-if="submitted" class="form-success">
-                ✦ {{ t.contactForm?.successMessage || 'Message sent. We will be in touch soon.' }}
-              </p>
+              <div aria-live="polite">
+                <p v-if="status === 'sent'" class="form-success">
+                  ✦ {{ t.contactForm?.successMessage || 'Message sent. We will be in touch soon.' }}
+                </p>
+                <p v-else-if="status === 'error' || status === 'rate_limited'" class="form-error" role="alert">
+                  {{ status === 'rate_limited'
+                    ? (t.contactForm?.rateLimitedMessage || 'Too many messages were sent from this connection. Please try again later, or contact us directly:')
+                    : (t.contactForm?.errorMessage || "Sorry, your message couldn't be sent. Please try again, or contact us directly:") }}
+                  <a :href="'mailto:' + CONTACT_EMAIL">{{ CONTACT_EMAIL }}</a> /
+                  <a :href="'tel:' + CONTACT_PHONE_TEL">{{ CONTACT_PHONE }}</a>
+                </p>
+              </div>
 
             </form>
           </div>
@@ -444,23 +485,52 @@ export default {
   data() {
     return {
       form: { name: '', email: '', phone: '', subject: '', message: '' },
+      honeypot: '',
       submitting: false,
-      submitted: false,
+      // null | 'sent' | 'error' | 'rate_limited'
+      status: null,
+      CONTACT_EMAIL: 'eishiproperties@gmail.com',
+      CONTACT_PHONE: '+63 917-575-5044',
+      CONTACT_PHONE_TEL: '+639175755044',
     }
   },
 
   computed: {
-    ...mapState(useLanguageStore, ['t']),
+    ...mapState(useLanguageStore, ['t', 'selectedLanguage']),
+    heroTitleEm() {
+      return this.t.contactForm?.heroTitleEm ?? 'Us'
+    },
   },
 
   methods: {
     async submitForm() {
+      if (this.submitting) return
       this.submitting = true
-      await new Promise(resolve => setTimeout(resolve, 1200))
-      this.submitting = false
-      this.submitted = true
-      this.form = { name: '', email: '', phone: '', subject: '', message: '' }
-      setTimeout(() => { this.submitted = false }, 5000)
+      this.status = null
+      try {
+        // Handled by public/api/contact.php on the web host.
+        const response = await fetch('/api/contact.php', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({
+            ...this.form,
+            website: this.honeypot,
+            language: this.selectedLanguage,
+            page: window.location.href,
+          }),
+        })
+        const result = await response.json().catch(() => ({}))
+        if (response.ok && result.ok) {
+          this.status = 'sent'
+          this.form = { name: '', email: '', phone: '', subject: '', message: '' }
+        } else {
+          this.status = response.status === 429 ? 'rate_limited' : 'error'
+        }
+      } catch {
+        this.status = 'error'
+      } finally {
+        this.submitting = false
+      }
     },
   },
 }

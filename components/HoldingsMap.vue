@@ -114,8 +114,8 @@
 </template>
 
 <script>
-import mapboxgl from 'mapbox-gl'
 import 'mapbox-gl/dist/mapbox-gl.css'
+import { loadMapbox, whenNearViewport } from '~/utils/mapbox'
 
 export default {
   name: 'HoldingsMap',
@@ -132,84 +132,94 @@ export default {
 
   mounted() {
     const config = useRuntimeConfig()
-    mapboxgl.accessToken = config.public.mapboxToken || import.meta.env.VITE_MAPBOX_TOKEN || ''
-
-    this.map = new mapboxgl.Map({
-      container: this.$refs.container,
-      style: 'mapbox://styles/mapbox/light-v11',
-      center: this.center,
-      zoom: this.zoom,
-      attributionControl: false,
-      interactive: false,
-    })
-
-    this.map.on('load', () => {
-      requestAnimationFrame(() => {
-        if (!this.map) return
-        this.map.resize()
-
-        if (this.locations.length) {
-          const bounds = this.locations.reduce(
-            (b, loc) => b.extend([loc.lng, loc.lat]),
-            new mapboxgl.LngLatBounds(
-              [this.locations[0].lng, this.locations[0].lat],
-              [this.locations[0].lng, this.locations[0].lat]
-            )
-          )
-          this.map.fitBounds(bounds, {
-            padding: { top: 56, right: 88, bottom: 64, left: 88 },
-            duration: 0,
-          })
-
-          this.map.jumpTo({
-            center: this.center,
-            zoom: Math.min(this.map.getZoom() + 0.45, 5.7),
-          })
-        }
-      })
-    })
-
-    this.locations.forEach((loc) => {
-      const marker = document.createElement('div')
-      marker.className = 'holdings-map-marker'
-
-      const glow = document.createElement('div')
-      glow.className = 'holdings-map-glow'
-      marker.appendChild(glow)
-
-      const dot = document.createElement('div')
-      dot.className = 'holdings-map-dot'
-      marker.appendChild(dot)
-
-      if (loc.name || loc.address) {
-        const tooltip = document.createElement('div')
-        tooltip.className = 'holdings-map-tooltip'
-        if (loc.name) {
-          const name = document.createElement('div')
-          name.className = 'holdings-map-tooltip-name'
-          name.textContent = loc.name
-          tooltip.appendChild(name)
-        }
-        if (loc.address) {
-          const addr = document.createElement('div')
-          addr.className = 'holdings-map-tooltip-addr'
-          addr.textContent = loc.address
-          tooltip.appendChild(addr)
-        }
-        marker.appendChild(tooltip)
-      }
-
-      new mapboxgl.Marker({ element: marker })
-        .setLngLat([loc.lng, loc.lat])
-        .addTo(this.map)
+    const token = config.public.mapboxToken || import.meta.env.VITE_MAPBOX_TOKEN || ''
+    this.cancelWatch = whenNearViewport(this.$refs.container, async () => {
+      const mapboxgl = await loadMapbox(token)
+      if (!this.unmounted) this.initMap(mapboxgl)
     })
   },
 
   beforeUnmount() {
+    this.unmounted = true
+    this.cancelWatch?.()
     if (this.map) {
       this.map.remove()
       this.map = null
     }
+  },
+
+  methods: {
+    initMap(mapboxgl) {
+      this.map = new mapboxgl.Map({
+        container: this.$refs.container,
+        style: 'mapbox://styles/mapbox/light-v11',
+        center: this.center,
+        zoom: this.zoom,
+        attributionControl: false,
+        interactive: false,
+      })
+
+      this.map.on('load', () => {
+        requestAnimationFrame(() => {
+          if (!this.map) return
+          this.map.resize()
+
+          if (this.locations.length) {
+            const bounds = this.locations.reduce(
+              (b, loc) => b.extend([loc.lng, loc.lat]),
+              new mapboxgl.LngLatBounds(
+                [this.locations[0].lng, this.locations[0].lat],
+                [this.locations[0].lng, this.locations[0].lat]
+              )
+            )
+            this.map.fitBounds(bounds, {
+              padding: { top: 56, right: 88, bottom: 64, left: 88 },
+              duration: 0,
+            })
+
+            this.map.jumpTo({
+              center: this.center,
+              zoom: Math.min(this.map.getZoom() + 0.45, 5.7),
+            })
+          }
+        })
+      })
+
+      this.locations.forEach((loc) => {
+        const marker = document.createElement('div')
+        marker.className = 'holdings-map-marker'
+
+        const glow = document.createElement('div')
+        glow.className = 'holdings-map-glow'
+        marker.appendChild(glow)
+
+        const dot = document.createElement('div')
+        dot.className = 'holdings-map-dot'
+        marker.appendChild(dot)
+
+        if (loc.name || loc.address) {
+          const tooltip = document.createElement('div')
+          tooltip.className = 'holdings-map-tooltip'
+          if (loc.name) {
+            const name = document.createElement('div')
+            name.className = 'holdings-map-tooltip-name'
+            name.textContent = loc.name
+            tooltip.appendChild(name)
+          }
+          if (loc.address) {
+            const addr = document.createElement('div')
+            addr.className = 'holdings-map-tooltip-addr'
+            addr.textContent = loc.address
+            tooltip.appendChild(addr)
+          }
+          marker.appendChild(tooltip)
+        }
+
+        new mapboxgl.Marker({ element: marker })
+          .setLngLat([loc.lng, loc.lat])
+          .addTo(this.map)
+      })
+    },
   },
 }
 </script>
