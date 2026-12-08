@@ -504,11 +504,11 @@
             :key="images[lightboxIndex]"
             :src="images[lightboxIndex]"
             class="car-lightbox-img"
-            :alt="'Car Rental photo ' + (lightboxIndex + 1)"
+            :alt="`${t.carRental} ${hp.photo} ${lightboxIndex + 1}`"
           />
         </transition>
         <button class="car-lightbox-close" @click="lightboxOpen = false">
-          Close <span class="car-lightbox-close-x" />
+          {{ hp.close }} <span class="car-lightbox-close-x" />
         </button>
         <button class="car-lightbox-nav car-lightbox-nav--prev" @click="prevImage">&#8592;</button>
         <button class="car-lightbox-nav car-lightbox-nav--next" @click="nextImage">&#8594;</button>
@@ -522,12 +522,12 @@
         src="/eishi/car_rental/images/car01-portrait.webp"
         class="car-hero-img"
         :class="{ ready }"
-        alt="Car Rental"
+        :alt="t.carRental"
       />
       <div class="car-hero-veil" />
       <div class="car-hero-content">
         <p class="car-eyebrow" :class="{ in: ready }">
-          Transport &mdash; Philippines
+          {{ hp.eyebrow.carRental }}
         </p>
         <h1 class="car-title" :class="{ in: ready }">
           {{ heroTitle[0] }}<template v-if="heroTitle[1]"><br />
@@ -540,7 +540,7 @@
           </span>
           <div class="car-scroll">
             <div class="car-scroll-bar" />
-            <span>Scroll</span>
+            <span>{{ hp.scroll }}</span>
           </div>
         </div>
       </div>
@@ -614,7 +614,7 @@
       <div class="car-gallery-inner">
         <div class="car-gallery-head">
           <span class="car-gallery-num">01</span>
-          <h2 class="car-gallery-title">Our Fleet</h2>
+          <h2 class="car-gallery-title">{{ hp.ourFleet }}</h2>
         </div>
         <div class="car-gallery-grid">
           <div
@@ -623,7 +623,7 @@
             class="car-gi"
             @click="openLightbox(index)"
           >
-            <img :src="image" :alt="'Car Rental vehicle ' + (index + 1)" loading="lazy" />
+            <img :src="image" :alt="`${t.carRental} ${hp.photo} ${index + 1}`" loading="lazy" />
             <div class="car-gi-overlay">
               <div class="car-gi-zoom">
                 <span class="car-zoom-icon" />
@@ -660,7 +660,7 @@
       <div class="car-related-inner">
         <div class="car-related-head">
           <h2 class="car-related-title">
-            {{ t.relatedProperties || 'Related' }}<br /><em>Properties</em>
+            {{ hp.relatedTitleA }}<br /><em>{{ hp.relatedTitleB }}</em>
           </h2>
         </div>
         <div class="car-related-grid">
@@ -674,7 +674,7 @@
               <img :src="property.image" :alt="property.title" loading="lazy" />
             </div>
             <div class="car-rel-body">
-              <p class="car-rel-cat">{{ t.relatedPropertyCategory || 'Holdings' }}</p>
+              <p class="car-rel-cat">{{ t.categoryHoldings }}</p>
               <h3 class="car-rel-name">{{ property.title }}</h3>
               <div class="car-rel-metas">
                 <template v-for="(value, key) in property.details" :key="key">
@@ -725,6 +725,7 @@ export default {
 
   computed: {
     ...mapState(useLanguageStore, ['t']),
+    hp() { return this.t.holdingPage },
     heroTitle() {
       return splitHeroTitle(this.t.carRental, 'Car Rental')
     },

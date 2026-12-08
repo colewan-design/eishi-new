@@ -141,11 +141,11 @@
             :key="galleryImages[currentImage]"
             :src="galleryImages[currentImage]"
             class="pf-lightbox-img"
-            :alt="'Gallery image ' + (currentImage + 1)"
+            :alt="`${t.batangasPoultry} ${hp.photo} ${currentImage + 1}`"
           />
         </transition>
         <button class="pf-lightbox-close" @click="galleryOpen = false">
-          Close <span class="pf-lightbox-close-x" />
+          {{ hp.close }} <span class="pf-lightbox-close-x" />
         </button>
         <button class="pf-lightbox-nav pf-lightbox-nav--prev" @click="prevImage">&#8592;</button>
         <button class="pf-lightbox-nav pf-lightbox-nav--next" @click="nextImage">&#8594;</button>
@@ -159,12 +159,12 @@
         src="/eishi/batangas_tokyo_farm/images/Gemini_Generated_Image_pamyzvpamyzvpamy.webp"
         class="pf-hero-img"
         :class="{ ready }"
-        alt="Batangas Poultry Farm"
+        :alt="t.batangasPoultry"
       />
       <div class="pf-hero-veil" />
       <div class="pf-hero-content">
         <p class="pf-eyebrow" :class="{ in: ready }">
-          Agriculture &mdash; San Jose, Batangas
+          {{ hp.eyebrow.batangas }}
         </p>
         <h1 class="pf-title" :class="{ in: ready }">
           {{ heroTitle[0] }}<template v-if="heroTitle[1]"><br />
@@ -177,7 +177,7 @@
           </span>
           <div class="pf-scroll">
             <div class="pf-scroll-bar" />
-            <span>Scroll</span>
+            <span>{{ hp.scroll }}</span>
           </div>
         </div>
       </div>
@@ -222,7 +222,7 @@
 
     <!-- ── VIDEO ── -->
     <section class="pf-video-section">
-      <p class="pf-video-label">Farm Operations</p>
+      <p class="pf-video-label">{{ hp.farmOperations }}</p>
       <HlsVideo src="https://stream.mux.com/QLbcZJh6K02VlR6K4VRKsi3YreGbxZozvBOYwpWQlrf00.m3u8" :autoplay="true" :loop="true" :muted="true" :playsinline="true" preload="metadata" />
     </section>
 
@@ -262,7 +262,7 @@
       <div class="pf-related-inner">
         <div class="pf-related-head">
           <h2 class="pf-related-title">
-            {{ t.relatedProperties || 'Related' }}<br /><em>Properties</em>
+            {{ hp.relatedTitleA }}<br /><em>{{ hp.relatedTitleB }}</em>
           </h2>
         </div>
         <div class="pf-related-grid">
@@ -276,7 +276,7 @@
               <img :src="property.image" :alt="property.title" loading="lazy" />
             </div>
             <div class="pf-rel-body">
-              <p class="pf-rel-cat">{{ t.relatedPropertyCategory || 'Holdings' }}</p>
+              <p class="pf-rel-cat">{{ t.categoryHoldings }}</p>
               <h3 class="pf-rel-name">{{ property.title }}</h3>
               <div class="pf-rel-metas">
                 <template v-for="(value, key) in property.details" :key="key">
@@ -323,6 +323,7 @@ export default {
 
   computed: {
     ...mapState(useLanguageStore, ['t']),
+    hp() { return this.t.holdingPage },
     heroTitle() {
       return splitHeroTitle(this.t.batangasPoultry, 'Poultry Farm')
     },

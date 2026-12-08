@@ -33,6 +33,13 @@ export default {
     return { map: null }
   },
 
+  watch: {
+    // The label is translated, so follow language switches.
+    label(text) {
+      this.popup?.setText(text)
+    },
+  },
+
   mounted() {
     const config = useRuntimeConfig()
     const token = config.public.mapboxToken || import.meta.env.VITE_MAPBOX_TOKEN || ''
@@ -66,12 +73,11 @@ export default {
       this.map.addControl(new mapboxgl.AttributionControl({ compact: true }), 'bottom-right')
 
       if (this.label) {
+        this.popup = new mapboxgl.Popup({ offset: 28, closeButton: false })
+          .setText(this.label)
         new mapboxgl.Marker({ color: '#ff385c' })
           .setLngLat([this.lng, this.lat])
-          .setPopup(
-            new mapboxgl.Popup({ offset: 28, closeButton: false })
-              .setText(this.label)
-          )
+          .setPopup(this.popup)
           .addTo(this.map)
       }
     },

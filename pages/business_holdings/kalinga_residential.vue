@@ -525,11 +525,11 @@
             :key="images[lightboxIndex]"
             :src="images[lightboxIndex]"
             class="kal-lightbox-img"
-            :alt="'Aerial photo ' + (lightboxIndex + 1)"
+            :alt="`${t.residentialLands} ${hp.photo} ${lightboxIndex + 1}`"
           />
         </transition>
         <button class="kal-lightbox-close" @click="lightboxOpen = false">
-          Close <span class="kal-lightbox-close-x" />
+          {{ hp.close }} <span class="kal-lightbox-close-x" />
         </button>
         <button class="kal-lightbox-nav kal-lightbox-nav--prev" @click="prevImage">&#8592;</button>
         <button class="kal-lightbox-nav kal-lightbox-nav--next" @click="nextImage">&#8594;</button>
@@ -543,12 +543,12 @@
         src="/eishi/kalinga_residential/images/DJI_0595-min.webp"
         class="kal-hero-img"
         :class="{ ready }"
-        alt="Kalinga Residential Lands"
+        :alt="t.residentialLands"
       />
       <div class="kal-hero-veil" />
       <div class="kal-hero-content">
         <p class="kal-eyebrow" :class="{ in: ready }">
-          Real Estate &mdash; Tabuk City, Kalinga
+          {{ hp.eyebrow.kalinga }}
         </p>
         <h1 class="kal-title" :class="{ in: ready }">
           {{ heroTitle[0] }}<template v-if="heroTitle[1]"><br />
@@ -561,7 +561,7 @@
           </span>
           <div class="kal-scroll">
             <div class="kal-scroll-bar" />
-            <span>Scroll</span>
+            <span>{{ hp.scroll }}</span>
           </div>
         </div>
       </div>
@@ -582,7 +582,7 @@
       <!-- Right: details table -->
       <div class="kal-table">
         <div class="kal-row">
-          <span class="kal-row-lbl">{{ t.kalingaNameLabel || 'Property Name' }}</span>
+          <span class="kal-row-lbl">{{ t.propertyNameLabel }}</span>
           <span class="kal-row-val">{{ t.kalingaNameValue }}</span>
         </div>
         <div class="kal-row">
@@ -621,7 +621,7 @@
       <div class="kal-gallery-inner">
         <div class="kal-gallery-head">
           <span class="kal-gallery-num">01</span>
-          <h2 class="kal-gallery-title">Aerial Views</h2>
+          <h2 class="kal-gallery-title">{{ hp.aerialViews }}</h2>
         </div>
         <div class="kal-gallery-grid">
           <div
@@ -630,7 +630,7 @@
             class="kal-gi"
             @click="openLightbox(index)"
           >
-            <img :src="image" :alt="'Kalinga aerial ' + (index + 1)" loading="lazy" />
+            <img :src="image" :alt="`${t.residentialLands} ${hp.photo} ${index + 1}`" loading="lazy" />
             <div class="kal-gi-overlay">
               <div class="kal-gi-zoom">
                 <span class="kal-zoom-icon" />
@@ -645,20 +645,20 @@
     <section class="kal-map-section">
       <div class="kal-map-inner">
         <div class="kal-map-head">
-          <p class="kal-map-label">Location</p>
-          <h2 class="kal-map-title">Bulanao, Tabuk City &mdash; Kalinga</h2>
+          <p class="kal-map-label">{{ hp.location }}</p>
+          <h2 class="kal-map-title">{{ hp.kalingaMapTitle }}</h2>
         </div>
         <div class="kal-map-wrapper">
           <MapboxMap
             :lng="121.4447"
             :lat="17.4179"
             :zoom="13"
-            label="Bulanao, Tabuk City, Kalinga"
+            :label="hp.kalingaMapLabel"
           />
         </div>
         <div class="kal-map-footer">
           <span class="kal-map-dot" />
-          Bulanao, Tabuk City, Kalinga Province
+          {{ hp.kalingaMapPlace }}
         </div>
       </div>
     </section>
@@ -668,7 +668,7 @@
       <div class="kal-related-inner">
         <div class="kal-related-head">
           <h2 class="kal-related-title">
-            {{ t.relatedProperties || 'Related' }}<br /><em>Properties</em>
+            {{ hp.relatedTitleA }}<br /><em>{{ hp.relatedTitleB }}</em>
           </h2>
         </div>
         <div class="kal-related-grid">
@@ -682,7 +682,7 @@
               <img :src="property.image" :alt="property.title" loading="lazy" />
             </div>
             <div class="kal-rel-body">
-              <p class="kal-rel-cat">{{ t.relatedPropertyCategory || 'Holdings' }}</p>
+              <p class="kal-rel-cat">{{ t.categoryHoldings }}</p>
               <h3 class="kal-rel-name">{{ property.title }}</h3>
               <div class="kal-rel-metas">
                 <template v-for="(value, key) in property.details" :key="key">
@@ -734,6 +734,7 @@ export default {
 
   computed: {
     ...mapState(useLanguageStore, ['t']),
+    hp() { return this.t.holdingPage },
     heroTitle() {
       return splitHeroTitle(this.t.residentialLands, 'Residential Lands')
     },

@@ -466,12 +466,12 @@
             :key="galleryImages[currentImage]"
             :src="galleryImages[currentImage]"
             class="fm-lightbox-img"
-            :alt="'Gallery image ' + (currentImage + 1)"
+            :alt="`${t.feedMillDetails?.businessNameValue} ${hp.photo} ${currentImage + 1}`"
           />
         </transition>
 
         <button class="fm-lightbox-close" @click="galleryOpen = false">
-          Close <span class="fm-lightbox-close-x" />
+          {{ hp.close }} <span class="fm-lightbox-close-x" />
         </button>
 
         <button class="fm-lightbox-nav fm-lightbox-nav--prev" @click="prevImage">&#8592;</button>
@@ -489,12 +489,12 @@
         src="/eishi/feed_mill/images/new-hero.jpeg"
         class="fm-hero-img"
         :class="{ ready }"
-        alt="Feed Mill"
+        :alt="t.feedMillDetails?.businessNameValue"
       />
       <div class="fm-hero-veil" />
       <div class="fm-hero-content">
         <p class="fm-eyebrow" :class="{ in: ready }">
-          Agriculture &mdash; San Jose, Batangas
+          {{ hp.eyebrow.batangas }}
         </p>
         <h1 class="fm-title" :class="{ in: ready }">
           {{ heroTitle[0] }}<template v-if="heroTitle[1]"><br />
@@ -507,7 +507,7 @@
           </span>
           <div class="fm-scroll">
             <div class="fm-scroll-bar" />
-            <span>Scroll</span>
+            <span>{{ hp.scroll }}</span>
           </div>
         </div>
       </div>
@@ -614,7 +614,7 @@
       <div class="fm-related-inner">
         <div class="fm-related-head">
           <h2 class="fm-related-title">
-            {{ t.relatedProperties || 'Related' }}<br /><em>Properties</em>
+            {{ hp.relatedTitleA }}<br /><em>{{ hp.relatedTitleB }}</em>
           </h2>
         </div>
 
@@ -629,7 +629,7 @@
               <img :src="property.image" :alt="property.title" loading="lazy" />
             </div>
             <div class="fm-rel-body">
-              <p class="fm-rel-cat">{{ t.relatedPropertyCategory || 'Holdings' }}</p>
+              <p class="fm-rel-cat">{{ t.categoryHoldings }}</p>
               <h3 class="fm-rel-name">{{ property.title }}</h3>
               <div class="fm-rel-metas">
                 <template v-for="(value, key) in property.details" :key="key">
@@ -674,6 +674,7 @@ export default {
 
   computed: {
     ...mapState(useLanguageStore, ['t']),
+    hp() { return this.t.holdingPage },
     heroTitle() {
       return splitHeroTitle(this.t.feedMillDetails?.businessNameValue, 'Feed Mill')
     },

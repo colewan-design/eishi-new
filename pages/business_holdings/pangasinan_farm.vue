@@ -148,11 +148,11 @@
             :key="lightboxImages[lightboxIndex]?.src || lightboxImages[lightboxIndex]"
             :src="lightboxImages[lightboxIndex]?.src || lightboxImages[lightboxIndex]"
             class="pan-lightbox-img"
-            :alt="'Aerial photo ' + (lightboxIndex + 1)"
+            :alt="`${t.pangasinanFarm} ${hp.photo} ${lightboxIndex + 1}`"
           />
         </transition>
         <button class="pan-lightbox-close" @click="lightboxOpen = false">
-          Close <span class="pan-lightbox-close-x" />
+          {{ hp.close }} <span class="pan-lightbox-close-x" />
         </button>
         <button class="pan-lightbox-nav pan-lightbox-nav--prev" @click="prevImage">&#8592;</button>
         <button class="pan-lightbox-nav pan-lightbox-nav--next" @click="nextImage">&#8594;</button>
@@ -166,12 +166,12 @@
         src="/eishi/pangasinan_farm/images/dji_fly_20250311_152206_0041_1741678733665_photo.webp"
         class="pan-hero-img"
         :class="{ ready }"
-        alt="Pangasinan Farm"
+        :alt="t.pangasinanFarm"
       />
       <div class="pan-hero-veil" />
       <div class="pan-hero-content">
         <p class="pan-eyebrow" :class="{ in: ready }">
-          Agriculture &mdash; Balungao, Pangasinan
+          {{ hp.eyebrow.pangasinan }}
         </p>
         <h1 class="pan-title" :class="{ in: ready }">
           {{ heroTitle[0] }}<template v-if="heroTitle[1]"><br />
@@ -184,7 +184,7 @@
           </span>
           <div class="pan-scroll">
             <div class="pan-scroll-bar" />
-            <span>Scroll</span>
+            <span>{{ hp.scroll }}</span>
           </div>
         </div>
       </div>
@@ -262,7 +262,7 @@
       <div class="pan-gallery-inner">
         <div class="pan-gallery-head">
           <span class="pan-gallery-num">01</span>
-          <h2 class="pan-gallery-title">Aerial Views</h2>
+          <h2 class="pan-gallery-title">{{ hp.aerialViews }}</h2>
         </div>
         <div class="pan-gallery-grid">
           <div
@@ -273,7 +273,7 @@
           >
             <img
               :src="image.src || image"
-              :alt="'Pangasinan Farm aerial ' + (index + 1)"
+              :alt="`${t.pangasinanFarm} ${hp.photo} ${index + 1}`"
               loading="lazy"
             />
             <div class="pan-gi-overlay">
@@ -290,20 +290,20 @@
     <section class="pan-map-section">
       <div class="pan-map-inner">
         <div class="pan-map-head">
-          <p class="pan-map-label">Location</p>
-          <h2 class="pan-map-title">Eishi Organic Farm &mdash; Balungao</h2>
+          <p class="pan-map-label">{{ hp.location }}</p>
+          <h2 class="pan-map-title">{{ hp.pangasinanMapTitle }}</h2>
         </div>
         <div class="pan-map-wrapper">
           <MapboxMap
             :lng="120.671343"
             :lat="15.868633"
             :zoom="14"
-            label="Eishi Organic Farm, Balungao"
+            :label="hp.pangasinanMapLabel"
           />
         </div>
         <div class="pan-map-footer">
           <span class="pan-map-dot" />
-          Eishi Organic Farm, Balungao, Pangasinan
+          {{ hp.pangasinanMapPlace }}
         </div>
       </div>
     </section>
@@ -313,7 +313,7 @@
       <div class="pan-related-inner">
         <div class="pan-related-head">
           <h2 class="pan-related-title">
-            {{ t.relatedProperties || 'Related' }}<br /><em>Properties</em>
+            {{ hp.relatedTitleA }}<br /><em>{{ hp.relatedTitleB }}</em>
           </h2>
         </div>
         <div class="pan-related-grid">
@@ -327,7 +327,7 @@
               <img :src="property.image" :alt="property.title" loading="lazy" />
             </div>
             <div class="pan-rel-body">
-              <p class="pan-rel-cat">{{ t.relatedPropertyCategory || 'Holdings' }}</p>
+              <p class="pan-rel-cat">{{ t.categoryHoldings }}</p>
               <h3 class="pan-rel-name">{{ property.title }}</h3>
               <div class="pan-rel-metas">
                 <template v-for="(value, key) in property.details" :key="key">
@@ -388,6 +388,7 @@ export default {
 
   computed: {
     ...mapState(useLanguageStore, ['t']),
+    hp() { return this.t.holdingPage },
     heroTitle() {
       return splitHeroTitle(this.t.pangasinanFarm, 'Pangasinan Farm')
     },

@@ -620,11 +620,11 @@
             :key="images[lightboxIndex]"
             :src="images[lightboxIndex]"
             class="cebu-lightbox-img"
-            :alt="'Cebu Condominium photo ' + (lightboxIndex + 1)"
+            :alt="`${t.cebuCondo} ${hp.photo} ${lightboxIndex + 1}`"
           />
         </transition>
         <button class="cebu-lightbox-close" @click="lightboxOpen = false">
-          Close <span class="cebu-lightbox-close-x" />
+          {{ hp.close }} <span class="cebu-lightbox-close-x" />
         </button>
         <button class="cebu-lightbox-nav cebu-lightbox-nav--prev" @click="prevImage">&#8592;</button>
         <button class="cebu-lightbox-nav cebu-lightbox-nav--next" @click="nextImage">&#8594;</button>
@@ -638,12 +638,12 @@
         src="/eishi/cebu_condo/images/20240626_094939.webp"
         class="cebu-hero-img"
         :class="{ ready }"
-        alt="Cebu Condominium"
+        :alt="t.cebuCondo"
       />
       <div class="cebu-hero-veil" />
       <div class="cebu-hero-content">
         <p class="cebu-eyebrow" :class="{ in: ready }">
-          Real Estate &mdash; Cebu City
+          {{ hp.eyebrow.cebu }}
         </p>
         <h1 class="cebu-title" :class="{ in: ready }">
           {{ heroTitle[0] }}<template v-if="heroTitle[1]"><br />
@@ -660,7 +660,7 @@
           </NuxtLink>
           <div class="cebu-scroll">
             <div class="cebu-scroll-bar" />
-            <span>Scroll</span>
+            <span>{{ hp.scroll }}</span>
           </div>
         </div>
       </div>
@@ -681,8 +681,8 @@
       <!-- Right: details table -->
       <div class="cebu-table">
         <div class="cebu-row">
-          <span class="cebu-row-lbl">{{ t.solineaPropertyName || 'Property Name' }}</span>
-          <span class="cebu-row-val">{{ t.solineaPropertyNameValue }}</span>
+          <span class="cebu-row-lbl">{{ t.propertyNameLabel }}</span>
+          <span class="cebu-row-val">{{ t.solineaPropertyName }}</span>
         </div>
         <div class="cebu-row">
           <span class="cebu-row-lbl">{{ t.solineaLocationLabel || 'Location' }}</span>
@@ -728,7 +728,7 @@
 
     <!-- ── VIDEO ── -->
     <section class="cebu-video-section">
-      <p class="cebu-video-label">Property Walkthrough</p>
+      <p class="cebu-video-label">{{ hp.propertyWalkthrough }}</p>
       <HlsVideo src="https://stream.mux.com/WlU802OD022T01AszonpvhncWP300KRSYKsdrK9hjdEw8hQ.m3u8" :autoplay="true" :loop="true" :muted="true" :playsinline="true" preload="metadata" />
     </section>
 
@@ -737,7 +737,7 @@
       <div class="cebu-gallery-inner">
         <div class="cebu-gallery-head">
           <span class="cebu-gallery-num">01</span>
-          <h2 class="cebu-gallery-title">Property Gallery</h2>
+          <h2 class="cebu-gallery-title">{{ hp.propertyGallery }}</h2>
         </div>
         <div class="cebu-gallery-grid">
           <div
@@ -746,7 +746,7 @@
             class="cebu-gi"
             @click="openLightbox(index)"
           >
-            <img :src="image" :alt="'Cebu Condo photo ' + (index + 1)" loading="lazy" />
+            <img :src="image" :alt="`${t.cebuCondo} ${hp.photo} ${index + 1}`" loading="lazy" />
             <div class="cebu-gi-overlay">
               <div class="cebu-gi-zoom">
                 <span class="cebu-zoom-icon" />
@@ -761,16 +761,16 @@
     <section class="cebu-maps-section">
       <div class="cebu-maps-inner">
         <div class="cebu-maps-head">
-          <p class="cebu-maps-label">Locations</p>
-          <h2 class="cebu-maps-title">Solinea &amp; 1016 Residences</h2>
+          <p class="cebu-maps-label">{{ hp.locations }}</p>
+          <h2 class="cebu-maps-title">{{ hp.cebuMapTitle }}</h2>
         </div>
         <div class="cebu-maps-grid">
 
           <!-- Solinea Tower 2 -->
           <div class="cebu-map-block">
             <div class="cebu-map-block-head">
-              <span class="cebu-map-block-name">Solinea Tower 2 (Turquoise)</span>
-              <span class="cebu-map-block-addr">Archbishop Reyes Ave, Cebu City</span>
+              <span class="cebu-map-block-name">{{ hp.solineaName }}</span>
+              <span class="cebu-map-block-addr">{{ hp.solineaAddress }}</span>
             </div>
             <div class="cebu-map-wrapper">
               <MapboxMap
@@ -778,20 +778,20 @@
                 :lat="10.316006"
                 :zoom="16"
                 map-style="mapbox://styles/mapbox/streets-v12"
-                label="Solinea Tower 2 (Turquoise)"
+                :label="hp.solineaName"
               />
             </div>
             <div class="cebu-map-footer">
               <span class="cebu-map-dot" />
-              Solinea Tower 2 (Turquoise), Cebu City
+              {{ hp.solineaPlace }}
             </div>
           </div>
 
           <!-- 1016 Residences -->
           <div class="cebu-map-block">
             <div class="cebu-map-block-head">
-              <span class="cebu-map-block-name">1016 Residences</span>
-              <span class="cebu-map-block-addr">1016 Masbate Rd, Cebu City, 6000 Cebu</span>
+              <span class="cebu-map-block-name">{{ hp.residencesName }}</span>
+              <span class="cebu-map-block-addr">{{ hp.residencesAddress }}</span>
             </div>
             <div class="cebu-map-wrapper">
               <MapboxMap
@@ -799,12 +799,12 @@
                 :lat="10.316139"
                 :zoom="16"
                 map-style="mapbox://styles/mapbox/streets-v12"
-                label="1016 Residences"
+                :label="hp.residencesName"
               />
             </div>
             <div class="cebu-map-footer">
               <span class="cebu-map-dot" />
-              1016 Masbate Rd, Cebu City, 6000 Cebu
+              {{ hp.residencesAddress }}
             </div>
           </div>
 
@@ -817,7 +817,7 @@
       <div class="cebu-related-inner">
         <div class="cebu-related-head">
           <h2 class="cebu-related-title">
-            {{ t.relatedProperties || 'Related' }}<br /><em>Properties</em>
+            {{ hp.relatedTitleA }}<br /><em>{{ hp.relatedTitleB }}</em>
           </h2>
         </div>
         <div class="cebu-related-grid">
@@ -831,7 +831,7 @@
               <img :src="property.image" :alt="property.title" loading="lazy" />
             </div>
             <div class="cebu-rel-body">
-              <p class="cebu-rel-cat">{{ t.relatedPropertyCategory || 'Holdings' }}</p>
+              <p class="cebu-rel-cat">{{ t.categoryHoldings }}</p>
               <h3 class="cebu-rel-name">{{ property.title }}</h3>
               <div class="cebu-rel-metas">
                 <template v-for="(value, key) in property.details" :key="key">
@@ -898,6 +898,7 @@ export default {
 
   computed: {
     ...mapState(useLanguageStore, ['t']),
+    hp() { return this.t.holdingPage },
     heroTitle() {
       return splitHeroTitle(this.t.cebuCondo, 'Cebu Condominium')
     },
